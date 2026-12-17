@@ -108,7 +108,8 @@
   box-shadow: 0 5px 0 #1e3a8a;
 }
 
-.replay-banner svg {
+.replay-banner-icon {
+  display: flex;
   flex: none;
 }
 

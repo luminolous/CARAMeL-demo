@@ -3,6 +3,7 @@ import { formatMtok } from '../lib/format.ts'
 import { hasStopped, monitorState, valueRuleText, type MonitorState } from '../lib/replay.ts'
 import type { StopRule } from '../lib/rules.ts'
 import type { MonitoredRun } from '../lib/types.ts'
+import { Burst } from './Effects.tsx'
 import './RunStatus.css'
 
 const PILL: Record<MonitorState, { text: string; look: 'continue' | 'watch' | 'stop' | 'ended' }> = {
@@ -53,7 +54,7 @@ export function StatusBar({ data: { run, steps }, k, stepLimit, children }: Stat
         </div>
       </div>
       <p className="replay-monitor">
-        MONITOR <span className={`replay-pill replay-pill-${pill.look}`}>{pill.text}</span>
+        MONITOR <span key={pill.text} className={`replay-pill replay-pill-${pill.look}`}>{pill.text}</span>
       </p>
       {children}
     </div>
@@ -69,10 +70,13 @@ export function StopBanner({ rule, data: { run, steps }, k, note, title }: StopB
   const step = steps[stop - 1]
   return (
     <div className={`replay-banner replay-banner-${rule}`}>
-      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M13 3 L27 3 L37 13 L37 27 L27 37 L13 37 L3 27 L3 13 Z" fill="#ffffff" />
-        <rect x="11" y="18" width="18" height="4" rx="2" fill="currentColor" />
-      </svg>
+      <span className="replay-banner-icon">
+        <Burst kind="stop" />
+        <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M13 3 L27 3 L37 13 L37 27 L27 37 L13 37 L3 27 L3 13 Z" fill="#ffffff" />
+          <rect x="11" y="18" width="18" height="4" rx="2" fill="currentColor" />
+        </svg>
+      </span>
       <div>
         <h2>{title ?? `${rule === 'd' ? 'Value rule' : 'Threshold rule (b)'} stops the run at step ${stop}`}</h2>
         {rule === 'd' ? (

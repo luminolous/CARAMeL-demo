@@ -247,11 +247,6 @@
   filter: brightness(0.97);
 }
 
-.button:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--ink);
-}
-
 .button-primary {
   border-color: var(--caramel-700);
   background: var(--caramel-700);
@@ -261,10 +256,6 @@
 
 .button-primary:hover {
   color: #ffffff;
-}
-
-.button-primary:active {
-  box-shadow: 0 2px 0 var(--caramel-900);
 }
 
 .button:disabled {
@@ -310,10 +301,20 @@
   transform: rotate(3deg);
 }
 
-.mascot-body {
+.mascot-button {
   position: absolute;
   top: 30px;
   left: calc(50% - 120px);
+  padding: 0;
+  border: none;
+  border-radius: 40px;
+  background: none;
+  cursor: pointer;
+}
+
+.mascot-body {
+  display: block;
+  overflow: visible;
   animation: mascot-bob 3.2s ease-in-out infinite;
 }
 

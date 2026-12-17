@@ -168,13 +168,16 @@ function StageCard({ stage, index, onSelect, summary, example }: StageCardProps)
     <Card tone={stage.tone} className="how-card">
       <div className="how-text">
         <div aria-live="polite">
-          <p className="stat-label">
-            Stage {index - firstStageOf(stage.part) + 1} of {count}
-          </p>
-          <h2>{stage.title}</h2>
-          <p className="how-what">{stage.what}</p>
+          {/* The key starts the animation for each stage. */}
+          <div key={index} className="how-swap">
+            <p className="stat-label">
+              Stage {index - firstStageOf(stage.part) + 1} of {count}
+            </p>
+            <h2>{stage.title}</h2>
+            <p className="how-what">{stage.what}</p>
+          </div>
         </div>
-        <dl className="how-io">
+        <dl key={`io-${index}`} className="how-io how-swap">
           <div>
             <dt>IN</dt>
             <dd>{resolve(stage.input, summary)}</dd>
@@ -194,7 +197,7 @@ function StageCard({ stage, index, onSelect, summary, example }: StageCardProps)
           </Button>
         </div>
       </div>
-      <ExamplePanel stage={stage} example={example} />
+      <ExamplePanel key={index} stage={stage} example={example} />
     </Card>
   )
 }
@@ -210,7 +213,7 @@ function ExamplePanel({ stage, example }: { stage: Stage; example: Loadable<Walk
   }
   const { title, rows, formula } = stage.example(example.data)
   return (
-    <div className="how-example">
+    <div className="how-example how-swap">
       <h3>EXAMPLE · {title}</h3>
       <dl>
         {rows.map((row) => (

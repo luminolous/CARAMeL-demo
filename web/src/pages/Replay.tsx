@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AgentLog } from '../components/AgentLog.tsx'
 import { Button } from '../components/Button.tsx'
 import { Card } from '../components/Card.tsx'
+import { Burst } from '../components/Effects.tsx'
 import { MonitorInspector } from '../components/MonitorInspector.tsx'
 import { ReplayCharts } from '../components/ReplayCharts.tsx'
 import { StatusBar, StopBanner } from '../components/RunStatus.tsx'
@@ -188,7 +189,8 @@ function Outcome({ data, k }: { data: RunData; k: number }) {
   return (
     <section className={`replay-outcome replay-outcome-${look}`} aria-labelledby="outcome-title">
       <p className="replay-outcome-label">OUTCOME</p>
-      <h2 id="outcome-title">{title}</h2>
+      {look === 'resolved' && <Burst kind="resolved" />}
+      <h2 key={title} id="outcome-title">{title}</h2>
       <p>
         {look === 'hidden'
           ? 'Step to the end of the run to reveal whether the agent resolved the task.'

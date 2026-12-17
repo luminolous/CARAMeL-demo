@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AgentLog } from '../components/AgentLog.tsx'
 import { Button } from '../components/Button.tsx'
 import { Card } from '../components/Card.tsx'
+import { Burst } from '../components/Effects.tsx'
 import { MonitorInspector } from '../components/MonitorInspector.tsx'
 import { ReplayCharts } from '../components/ReplayCharts.tsx'
 import { StatusBar, StopBanner } from '../components/RunStatus.tsx'
@@ -293,7 +294,8 @@ function RunView({ view, session, ended, stepLimit, modeToggle, setup, quota, al
               {result && (
                 <section className={`replay-outcome replay-outcome-${result.look}`} aria-labelledby="result-title">
                   <p className="replay-outcome-label">FINAL RESULT</p>
-                  <h2 id="result-title">{result.title}</h2>
+                  {result.look === 'resolved' && <Burst kind="resolved" />}
+                  <h2 key={result.title} id="result-title">{result.title}</h2>
                   <p>{result.text}</p>
                 </section>
               )}
