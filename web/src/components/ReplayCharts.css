@@ -14,14 +14,14 @@
   font-size: 13px;
 }
 
-.step-chart-head h3 {
+.step-chart-head h2 {
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 800;
   line-height: 1.4;
 }
 
-.step-chart-head h3 span {
+.step-chart-head h2 span {
   color: var(--caption);
   font-weight: 600;
 }

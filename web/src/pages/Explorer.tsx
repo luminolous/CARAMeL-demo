@@ -24,15 +24,15 @@ export function Explorer() {
         Every stop rule trades tokens saved against successful runs lost. Pick a recall target and compare the rules at
         the same recall. Unseen agents and tasks (P2).
       </SectionTitle>
-      {failed ? (
+      {failed && (
         <p className="explorer-message" role="alert">
           Some results could not be loaded. Reload the page to try again.
         </p>
-      ) : (
-        loading && <p className="explorer-message">Loading the results …</p>
       )}
       {curves.status === 'ready' && <MatchedRecall curves={curves.data} />}
       {deployable.status === 'ready' && <DeployableResults data={deployable.data} />}
+      {/* Below the results, so a part that is already on screen does not move when the rest arrives. */}
+      {loading && !failed && <p className="explorer-message">Loading the results …</p>}
     </div>
   )
 }

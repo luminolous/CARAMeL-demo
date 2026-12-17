@@ -80,7 +80,7 @@ function AgentLogEntry({ data, k, live, open }: AgentLogEntryProps) {
           <summary>
             {result} · output, {lines} {lines === 1 ? 'line' : 'lines'}
           </summary>
-          <pre className="agent-log-output">{step.obs}</pre>
+          <pre className="agent-log-output" tabIndex={0} role="region" aria-label={`Output of step ${k}`}>{step.obs}</pre>
         </details>
       ) : (
         <p className="agent-log-output">

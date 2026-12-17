@@ -57,9 +57,9 @@ function StepChart(props: StepChartProps) {
   return (
     <div className="step-chart">
       <div className="step-chart-head">
-        <h3>
+        <h2>
           {title} <span>· {hint}</span>
-        </h3>
+        </h2>
         <p className={hover === null ? undefined : 'step-chart-hovered'}>
           step {shownStep.k}: <b>{readout(shownStep)}</b>
         </p>

@@ -101,13 +101,39 @@
   text-decoration: none;
 }
 
-.home-pipeline {
+.home-figure {
+  margin: 0;
+}
+
+.home-figure img {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 28px;
   border: 2px solid var(--line);
   border-radius: 20px;
+}
+
+.home-figure figcaption {
+  display: none;
+}
+
+.home-figure a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .home-figure figcaption {
+    display: block;
+    margin-top: 8px;
+  }
+}
+
+.home-pipeline {
+  margin-top: 28px;
 }
 
 .home-steps {
@@ -180,10 +206,10 @@
 
 .home-poster {
   flex: 2 1 640px;
-  width: 100%;
   min-width: 0;
-  height: auto;
-  border: 2px solid var(--ink);
-  border-radius: 20px;
+}
+
+.home-poster img {
+  border-color: var(--ink);
   box-shadow: 0 8px 0 var(--caramel-300);
 }

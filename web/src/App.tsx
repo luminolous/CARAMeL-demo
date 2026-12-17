@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
+import { usePageMeta } from './lib/pageMeta.ts'
 import { useLiveBackend } from './lib/useLiveBackend.ts'
 import { Explorer } from './pages/Explorer.tsx'
 import { Home } from './pages/Home.tsx'
@@ -12,6 +13,7 @@ import { Replay } from './pages/Replay.tsx'
 function App() {
   const { available, checking } = useLiveBackend()
   const { pathname } = useLocation()
+  usePageMeta(pathname)
 
   // The braces matter: recent browsers return a promise from scrollTo, and an effect must not return one.
   useEffect(() => {

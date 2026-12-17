@@ -1,7 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+/// <reference types="node" />
+import { readFileSync } from 'node:fs'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App.tsx'
+import { PAGE_META } from './lib/pageMeta.ts'
 
 const HOME_TITLE = 'Stop an agent run before it burns your tokens.'
 
@@ -31,6 +34,16 @@ test.each([
 ])('route %s shows "%s"', async (path, title) => {
   renderAt(path)
   expect(await screen.findByRole('heading', { level: 1, name: title })).toBeTruthy()
+})
+
+test('each page has its own title, and index.html has the one of the home page', async () => {
+  renderAt('/replay')
+  expect(document.title).toBe('Run Replay · CARAMeL')
+  fireEvent.click(screen.getByRole('link', { name: 'Summary' }))
+  await waitFor(() => expect(document.title).toBe(PAGE_META['/'].title))
+  const html = readFileSync('index.html', 'utf8')
+  expect(html).toContain(`<title>${PAGE_META['/'].title}</title>`)
+  expect(html).toContain(`content="${PAGE_META['/'].description}"`)
 })
 
 test('without a backend there is no Live link and /live goes to the home page', async () => {

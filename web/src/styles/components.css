@@ -7,6 +7,8 @@
 
 .shell-main {
   flex: 1;
+  /* Keeps the footer out of view while a page loads its data, so it does not jump. */
+  min-height: 100vh;
 }
 
 .site-header {
@@ -77,9 +79,16 @@
 .site-footer .container {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 4px 16px;
+  align-items: center;
   justify-content: space-between;
-  padding-block: 28px;
+  padding-block: 20px;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .page {
@@ -244,9 +253,9 @@
 }
 
 .button-primary {
-  border-color: var(--caramel-600);
-  background: var(--caramel-600);
-  box-shadow: 0 5px 0 var(--caramel-800);
+  border-color: var(--caramel-700);
+  background: var(--caramel-700);
+  box-shadow: 0 5px 0 var(--caramel-900);
   color: #ffffff;
 }
 
@@ -255,7 +264,7 @@
 }
 
 .button-primary:active {
-  box-shadow: 0 2px 0 var(--caramel-800);
+  box-shadow: 0 2px 0 var(--caramel-900);
 }
 
 .button:disabled {
@@ -328,7 +337,7 @@
   left: 0;
   padding: 8px 14px;
   border-radius: 14px;
-  background: var(--stop);
+  background: var(--stop-mid);
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 18px;

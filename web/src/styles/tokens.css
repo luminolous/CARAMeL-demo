@@ -1,3 +1,11 @@
+/* Shown until Fredoka has loaded. The same text width avoids a jump of the layout. */
+@font-face {
+  font-family: 'Fredoka Fallback';
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Roboto Bold');
+  size-adjust: 94%;
+}
+
 :root {
   /* Surfaces and text */
   --bg: #fffbf5;
@@ -46,8 +54,8 @@
   --oracle: #059669;
 
   /* Type */
-  --font-heading: Fredoka, system-ui, sans-serif;
-  --font-body: Nunito, system-ui, sans-serif;
+  --font-heading: Fredoka, 'Fredoka Fallback', system-ui, sans-serif;
+  --font-body: Nunito, Arial, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --h1: clamp(40px, 5.2vw, 60px);
   --h2: clamp(26px, 3.2vw, 38px);

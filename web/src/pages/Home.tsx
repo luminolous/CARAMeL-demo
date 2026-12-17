@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import pipelineImage from '../assets/pipeline.png'
 import posterImage from '../assets/poster.jpg'
@@ -134,12 +134,12 @@ function Pipeline() {
             Walk through it step by step ›
           </Link>
         </div>
-        <img
+        <Figure
           className="home-pipeline"
+          name="diagram"
           src={pipelineImage}
           width={2000}
           height={828}
-          loading="lazy"
           alt="CARAMeL pipeline. At run time, prefix features feed a remaining-cost head and a success head, then the value rule decides to continue or stop. Offline, one agent is held out, the heads train on other agents, and calibration runs of other agents set the threshold."
         />
         <ol className="home-steps">
@@ -151,6 +151,22 @@ function Pipeline() {
         </ol>
       </div>
     </section>
+  )
+}
+
+type FigureProps = ComponentProps<'img'> & { src: string; alt: string; name: string }
+
+/** Wide image. On a small screen its text is too small to read, so a link opens it in full size. */
+function Figure({ className, name, ...image }: FigureProps) {
+  return (
+    <figure className={`home-figure ${className}`}>
+      <img loading="lazy" {...image} />
+      <figcaption>
+        <a href={image.src} target="_blank" rel="noreferrer">
+          Open the {name} in full size
+        </a>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -183,12 +199,12 @@ function Story({ limits }: { limits: string[] }) {
           </div>
         )}
       </div>
-      <img
+      <Figure
         className="home-poster"
+        name="comic"
         src={posterImage}
         width={2000}
         height={1116}
-        loading="lazy"
         alt="Six-panel comic. 1: an agent keeps running and burns tokens. 2: CARAMeL watches the log so far. 3: it predicts the remaining cost and the chance of success. 4: the value rule weighs them and stops the run. 5: τ is calibrated on other agents. 6: it saves 4.6 percentage points more tokens than a plain success threshold at the same recall, and one good run says it would have made it."
       />
     </section>

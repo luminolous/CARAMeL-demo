@@ -56,7 +56,21 @@ uv run python scripts/export_demo_data.py
 uv run pytest
 ```
 
-A live mode, which monitors a real agent run on your own machine, is planned. It will not be part of the public site.
+### Live mode
+
+The live mode runs a real mini-SWE-agent on a SWE-bench task on your own machine and monitors it step by step. In *shadow* mode the monitor only shows when it would stop. In *enforce* mode it stops the run. It is not part of the public site, and it needs the trained models, which are not public.
+
+On Windows it runs inside WSL (`Ubuntu-24.04`) and needs Docker, uv and a Gemini API key (`GEMINI_API_KEY` in `.env`; the free tier is enough). Start the backend, then the site in a second terminal:
+
+```powershell
+.\scripts\live.ps1
+```
+
+```powershell
+npm --prefix web run dev
+```
+
+Then open `http://localhost:5173/#/live`. The agent is outside the 12 agents of the study, so the measured results above do not apply to live runs.
 
 ## Data
 
