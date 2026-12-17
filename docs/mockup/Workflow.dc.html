@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CARAMeL demo, how it works</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFBF5}
+a{color:#92400E}a:hover{color:#78350F}
+.nav a{text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 1000px; background: #FFFBF5; font-family: Nunito, system-ui, sans-serif; color: #1E293B">
+
+<header class="nav" style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="9" fill="#D97706"/><path d="M6 14 Q12 9 20 12 Q28 8 34 13 L34 12 Q34 6 28 6 L12 6 Q6 6 6 12 Z" fill="#FEF3C7"/><circle cx="15" cy="22" r="2.4" fill="#451A03"/><circle cx="25" cy="22" r="2.4" fill="#451A03"/><path d="M17 27 Q20 30 23 27" stroke="#451A03" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 24px; color: #B45309">CARAMeL</span>
+  </a>
+  <nav style="display: flex; flex-wrap: wrap; gap: 6px; font-weight: 700; font-size: 15px">
+    <a href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Ringkasan</a>
+    <a href="Workflow.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #FDE68A; color: #78350F">How it works</a>
+    <a href="Replay.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Run Replay</a>
+    <a href="Explorer.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Trade-off Explorer</a>
+    <a href="Live.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Live</a>
+  </nav>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 56px">
+  <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 40px">How CARAMeL works</h1>
+  <p style="margin: 6px 0 0; color: #475569; font-size: 16px; max-width: 780px">Follow one decision from start to end. Each stage shows what goes in, what comes out, and the numbers for one example step of a recorded run.</p>
+
+  <div role="tablist" aria-label="Workflow part" style="margin-top: 22px; display: inline-flex; background: #F1F5F9; border-radius: 999px; padding: 4px">
+    <button role="tab" onClick="{{showRun}}" aria-selected="{{isRun}}" style="{{runTab}}">At run time · every step</button>
+    <button role="tab" onClick="{{showOff}}" aria-selected="{{isOff}}" style="{{offTab}}">Offline · once per fold</button>
+  </div>
+
+  <div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+    <sc-for list="{{rail}}" as="s" hint-placeholder-count="6">
+      <div style="display: flex; align-items: center; gap: 8px; flex: 1 1 150px">
+        <button onClick="{{s.pick}}" aria-current="{{s.cur}}" style="{{s.style}}">
+          <span style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 10px; background: {{s.dotBg}}; color: {{s.dotFg}}; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px">{{s.n}}</span>
+          <span style="font-weight: 800; font-size: 14px; text-align: left">{{s.short}}</span>
+        </button>
+        <sc-if value="{{s.arrow}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M5 12 H18 M13 6 L19 12 L13 18" stroke="#94A3B8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <section style="margin-top: 22px; background: #FFFFFF; border: 2px solid #1E293B; border-radius: 28px; padding: 28px; box-shadow: 0 8px 0 {{st.color}}; display: flex; flex-wrap: wrap; gap: 32px">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.6px; color: {{st.color}}">STAGE {{st.n}} OF {{count}}</p>
+      <h2 style="margin: 6px 0 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 34px">{{st.title}}</h2>
+      <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #334155">{{st.what}}</p>
+      <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="background: #F8FAFC; border-radius: 16px; padding: 14px 16px"><p style="margin: 0; font-size: 12px; font-weight: 800; color: #64748B">IN</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">{{st.inp}}</p></div>
+        <div style="background: {{st.tint}}; border-radius: 16px; padding: 14px 16px"><p style="margin: 0; font-size: 12px; font-weight: 800; color: {{st.color}}">OUT</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">{{st.out}}</p></div>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: #64748B">{{st.note}}</p>
+      <div style="margin-top: 22px; display: flex; gap: 10px">
+        <button onClick="{{prev}}" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 2px solid #1E293B; background: #FFFFFF; font-weight: 800; font-size: 15px">‹ Previous</button>
+        <button onClick="{{next}}" style="min-height: 48px; padding: 0 22px; border-radius: 14px; border: none; background: #D97706; color: #FFFFFF; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #92400E">{{nextLabel}}</button>
+      </div>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; background: #1E293B; border-radius: 22px; padding: 22px; color: #E2E8F0">
+      <p style="margin: 0 0 12px; font-size: 13px; font-weight: 800; color: #FCD34D">{{st.exTitle}}</p>
+      <sc-for list="{{st.ex}}" as="e" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid #334155; font-size: 14.5px">
+          <span style="color: #CBD5E1">{{e.k}}</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{e.c}}; text-align: right; overflow-wrap: anywhere">{{e.v}}</span>
+        </div>
+      </sc-for>
+      <div style="margin-top: 16px; background: #0F172A; border-radius: 14px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #FDE68A; overflow-wrap: anywhere">{{st.formula}}</div>
+    </div>
+  </section>
+
+  <section style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+    <div style="background: #ECFDF5; border-radius: 20px; padding: 18px 20px"><p style="margin: 0; font-weight: 800; color: #065F46">Black-box</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #334155">Reads only the log: commands, outputs and token counts. No model weights or hidden reasoning.</p></div>
+    <div style="background: #F5F3FF; border-radius: 20px; padding: 18px 20px"><p style="margin: 0; font-weight: 800; color: #5B21B6">No peeking ahead</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #334155">Features at step k use steps 1 … k only, the same as a monitor that runs alongside the agent.</p></div>
+    <div style="background: #FFF7ED; border-radius: 20px; padding: 18px 20px"><p style="margin: 0; font-weight: 800; color: #9A3412">Same inputs, new decision</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #334155">The threshold rule (b) sees the same p' and ĉ. Only the stop decision changes.</p></div>
+  </section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { part: 'run', i: 0 }; }
+  renderVals() {
+    const W = '#FFFFFF', Y = '#FDE68A', P = '#C4B5FD', B = '#93C5FD', O = '#FDBA74', G = '#6EE7B7';
+    const RUN = [
+      { short: 'Agent step', title: 'The agent takes one step', color: '#B45309', tint: '#FEF3C7',
+        what: 'The LLM writes a short thought and exactly one bash command. The command runs in the task\'s Docker container and the output goes back to the model.',
+        inp: 'Task description and all earlier steps', out: 'Command, output, return code, tokens used',
+        note: 'The monitor starts deciding from step 3, so it always has a short history to read.',
+        exTitle: 'EXAMPLE · gpt-5-mini · step 19', ex: [{ k: 'command', v: 'python runtests.py queries', c: Y }, { k: 'return code', v: '1 (2 tests failed)', c: W }, { k: 'input tokens', v: '18.5K', c: W }, { k: 'output tokens', v: '0.3K', c: W }],
+        formula: 'step 19 logged → monitor wakes up' },
+      { short: 'Prefix features', title: 'Turn the run so far into numbers', color: '#0F766E', tint: '#CCFBF1',
+        what: 'From steps 1 to k, the monitor counts what the agent has done and what it has spent. Behaviour features (beh_) and cost features (cost_) form one row.',
+        inp: 'Log of steps 1 … k', out: 'One feature row for step k',
+        note: 'Task text is left out on purpose: with it, the model memorised which tasks are easy and failed on new tasks.',
+        exTitle: 'EXAMPLE · features at step 19', ex: [{ k: 'beh_ file edits so far', v: '0', c: G }, { k: 'beh_ commands with error', v: '3', c: G }, { k: 'beh_ test runs', v: '2', c: G }, { k: 'cost_ tokens used', v: '0.22 Mtok', c: O }, { k: 'cost_ last-step input', v: '18.5K', c: O }],
+        formula: 'x₁₉ = [beh_…, cost_…]' },
+      { short: 'Remaining cost ĉ', title: 'Predict the tokens still to come', color: '#6D28D9', tint: '#EDE9FE',
+        what: 'A LightGBM model predicts how many more tokens this run will use, as a multiple of the tokens used so far. Multiplying back gives ĉ.',
+        inp: 'Feature row x_k', out: 'ĉ_k, predicted remaining tokens',
+        note: 'This head is the main source of the gain. A rule using ĉ alone comes within 1.5 pp of the full rule.',
+        exTitle: 'EXAMPLE · remaining-cost head', ex: [{ k: 'tokens used so far', v: '0.22 Mtok', c: W }, { k: 'predicted multiple', v: '× 13.5', c: P }, { k: 'ĉ', v: '2.98 Mtok', c: P }],
+        formula: 'ĉ₁₉ = 0.22 × 13.5 = 2.98 Mtok' },
+      { short: 'Success p\'', title: 'Predict the chance of success', color: '#1D4ED8', tint: '#DBEAFE',
+        what: 'A second LightGBM model predicts the chance that this run will fix the task. It reads the same features plus ĉ.',
+        inp: 'Feature row x_k and ĉ_k', out: 'p\'_k, chance of success',
+        note: 'During training, ĉ is cross-fitted by task, so p\' never learns from a ĉ that saw its own answer.',
+        exTitle: 'EXAMPLE · success head', ex: [{ k: 'features', v: 'x₁₉', c: W }, { k: 'ĉ as input', v: '2.98 Mtok', c: P }, { k: 'p\'', v: '0.69', c: B }],
+        formula: 'p\'₁₉ = 0.69' },
+      { short: 'Value rule', title: 'Weigh success against cost', color: '#C2410C', tint: '#FFEDD5',
+        what: 'The value of continuing is the chance of success per token still to spend. If it falls below τ, the run is not worth its remaining tokens.',
+        inp: 'p\'_k, ĉ_k and τ', out: 'Stop or continue',
+        note: 'A threshold rule would stop only when p\' itself is low. Here p\' is still 0.69, but the run is expected to be long and costly.',
+        exTitle: 'EXAMPLE · value rule', ex: [{ k: 'p\'', v: '0.69', c: B }, { k: 'ĉ', v: '2.98 Mtok', c: P }, { k: 'τ (from calibration)', v: '0.235', c: O }],
+        formula: '0.69 / 2.98 = 0.230 < τ 0.235 → STOP' },
+      { short: 'Decision', title: 'Stop, or go to step k + 1', color: '#047857', tint: '#D1FAE5',
+        what: 'If the rule says stop, the run ends here and its remaining tokens are saved. Otherwise the agent takes the next step and everything repeats.',
+        inp: 'Stop or continue', out: 'Run stopped, or step k + 1',
+        note: 'The price: some stopped runs would have succeeded. τ is set so that, on calibration runs, 90% of successful runs are never stopped.',
+        exTitle: 'EXAMPLE · outcome of this run', ex: [{ k: 'stopped at', v: 'step 19 of 29', c: O }, { k: 'run outcome', v: 'unresolved', c: W }, { k: 'tokens after step 19', v: 'saved', c: G }],
+        formula: 'stop → save the rest · continue → step 20' }
+    ];
+    const OFF = [
+      { short: 'Hold out', title: 'Hide one agent', color: '#334155', tint: '#E2E8F0',
+        what: 'Each fold hides one of the 12 agents. In the main protocol the test tasks are hidden too, so the monitor meets a new agent on new tasks.',
+        inp: '6,000 runs of 12 agents', out: 'Train, calibration and test runs',
+        note: 'Seen-task protocol: 12 folds. Unseen-task protocol (main): 60 folds.',
+        exTitle: 'EXAMPLE · one fold', ex: [{ k: 'test agent', v: 'gpt-5-mini', c: Y }, { k: 'train + calibration', v: '11 other agents', c: W }, { k: 'test tasks', v: 'not in train', c: W }],
+        formula: 'fold = (agent, task group)' },
+      { short: 'Train heads', title: 'Train both heads on other agents', color: '#6D28D9', tint: '#EDE9FE',
+        what: 'The remaining-cost head and the success head are trained on every step of the training runs. The test agent never appears here.',
+        inp: 'Train runs of other agents', out: 'Two LightGBM models',
+        note: 'ĉ is cross-fitted by task before it becomes an input to the success head.',
+        exTitle: 'EXAMPLE · training', ex: [{ k: 'rows', v: 'one per step', c: W }, { k: 'cost target', v: 'remaining ÷ used', c: P }, { k: 'success target', v: 'run resolved?', c: B }],
+        formula: 'fit ĉ-head, then p\'-head(x, ĉ)' },
+      { short: 'Calibrate τ', title: 'Pick τ on calibration runs', color: '#C2410C', tint: '#FFEDD5',
+        what: 'On successful calibration runs, the monitor finds each run\'s lowest p\'/ĉ. τ is the weighted quantile that keeps 90% of those runs from ever being stopped.',
+        inp: 'Calibration runs of other agents', out: 'τ for target recall 0.90 or 0.95',
+        note: 'On a costly agent the recall can miss the target, because its runs look expensive even when they succeed.',
+        exTitle: 'EXAMPLE · calibration', ex: [{ k: 'target recall', v: '0.90', c: W }, { k: 'successful runs', v: 'lowest p\'/ĉ each', c: W }, { k: 'τ', v: '0.235', c: O }],
+        formula: 'τ = weighted 10% quantile' }
+    ];
+    const run = this.state.part === 'run', L = run ? RUN : OFF;
+    const i = Math.min(this.state.i, L.length - 1), st = { ...L[i], n: i + 1 };
+    const tab = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; font-weight: 800; font-size: 14px; background: ' + (on ? '#1E293B' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#334155');
+    return {
+      isRun: run, isOff: !run, runTab: tab(run), offTab: tab(!run),
+      showRun: () => this.setState({ part: 'run', i: 0 }), showOff: () => this.setState({ part: 'off', i: 0 }),
+      rail: L.map((s, j) => ({ n: j + 1, short: s.short, arrow: j < L.length - 1, cur: j === i ? 'step' : 'false',
+        pick: () => this.setState({ i: j }),
+        dotBg: j === i ? s.color : '#F1F5F9', dotFg: j === i ? '#FFFFFF' : '#475569',
+        style: 'flex: 1; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; color: #1E293B; border: 2px solid ' + (j === i ? s.color : '#E2E8F0') + '; background: ' + (j === i ? s.tint : '#FFFFFF') })),
+      st, count: L.length,
+      prev: () => this.setState({ i: Math.max(0, i - 1) }),
+      next: () => i < L.length - 1 ? this.setState({ i: i + 1 }) : this.setState({ part: run ? 'off' : 'run', i: 0 }),
+      nextLabel: i < L.length - 1 ? 'Next ›' : (run ? 'See the offline part ›' : 'Back to run time ›')
+    };
+  }
+}
+</script>
+</body>
+</html>

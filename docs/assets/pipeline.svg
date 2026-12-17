@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1000 414" width="1000" height="414">
+  <defs>
+    <linearGradient id="stopOctagonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+
+    <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+
+    <filter id="nodeShadow" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.2" flood-color="#1E293B" flood-opacity="0.08" />
+    </filter>
+
+    <filter id="amberGlow" x="-10%" y="-10%" width="120%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#D97706" flood-opacity="0.20" />
+    </filter>
+
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#EA580C" />
+    </marker>
+
+    <style>
+      .sans { font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="300" fill="#FFFBF5" />
+
+  <rect x="0" y="300" width="1000" height="162" fill="#F1F5F9" />
+  <line x1="0" y1="300" x2="1000" y2="300" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4" />
+
+  <g id="runtime_zone">
+    <rect x="20" y="58" width="106" height="22" rx="11" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.2" />
+    <path d="M 33 63 L 29 69.5 L 32.5 69.5 L 31.5 75 L 36.5 68 L 33 68 Z" fill="#B45309" />
+    <text x="41" y="72.5" class="sans" font-size="9.5" font-weight="800" fill="#92400E" letter-spacing="0.4">AT RUN TIME</text>
+    <text x="135" y="73" class="sans" font-size="10.5" font-weight="600" fill="#78350F">·   after every step <tspan font-style="italic" font-weight="700">k</tspan> ≥ 3</text>
+
+    <path d="M 916 124 L 916 96 Q 916 91 911 91 L 99 91 Q 94 91 94 96 L 94 123" fill="none" stroke="#D97706" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowAmber)" />
+    <g transform="translate(442, 81)">
+      <rect x="0" y="0" width="128" height="20" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2" />
+      <path d="M 14 7.5 A 3.5 3.5 0 1 1 11.5 11.5" fill="none" stroke="#D97706" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M 13.5 5.5 L 15.5 7.5 L 13.2 9" fill="none" stroke="#D97706" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="23" y="13.5" class="sans" font-size="9.5" font-weight="700" fill="#92400E">next step <tspan font-style="italic">k</tspan> + 1</text>
+    </g>
+
+    <g id="node_agent_run" filter="url(#nodeShadow)">
+      <circle cx="94" cy="196" r="69" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+      <circle cx="94" cy="196" r="63" fill="none" stroke="#FEF3C7" stroke-width="1.5" stroke-dasharray="4,3" />
+
+      <circle cx="94" cy="153" r="16" fill="#FEF3C7" />
+      <g transform="translate(81, 140)">
+        <line x1="13" y1="2" x2="13" y2="6" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="13" cy="1.5" r="2" fill="#F59E0B" />
+        <rect x="1" y="11" width="2.5" height="6" rx="1.2" fill="#F59E0B" />
+        <rect x="22.5" y="11" width="2.5" height="6" rx="1.2" fill="#F59E0B" />
+        <rect x="3.5" y="6" width="19" height="15" rx="5" fill="#FBBF24" stroke="#B45309" stroke-width="1.3" />
+        <rect x="6" y="9" width="14" height="7" rx="3" fill="#1E293B" />
+        <circle cx="9.8" cy="12.5" r="1.4" fill="#38BDF8" />
+        <circle cx="16.2" cy="12.5" r="1.4" fill="#38BDF8" />
+        <path d="M 10.5 18 Q 13 19.8 15.5 18" fill="none" stroke="#92400E" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+
+      <text x="94" y="183" text-anchor="middle" class="sans" font-size="12" font-weight="800" fill="#1E293B">Agent run</text>
+      <text x="94" y="202" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#334155">step <tspan font-style="italic">k</tspan>:</text>
+      <text x="94" y="217" text-anchor="middle" class="sans" font-size="9.2" fill="#475569">command, observation,</text>
+      <text x="94" y="231" text-anchor="middle" class="sans" font-size="9.2" fill="#475569">tokens in and out</text>
+    </g>
+
+    <line x1="164" y1="196" x2="192" y2="196" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowSlate)" />
+
+    <g id="node_prefix_features" filter="url(#nodeShadow)">
+      <path d="M 232 118 L 332 118 L 368 196 L 332 274 L 232 274 L 196 196 Z" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.7" stroke-linejoin="round" />
+
+      <circle cx="282" cy="147" r="16" fill="#CCFBF1" />
+      <g transform="translate(270, 135)">
+        <rect x="4" y="11" width="3" height="6" rx="1" fill="#14B8A6" />
+        <rect x="8.5" y="7" width="3" height="10" rx="1" fill="#0D9488" />
+        <rect x="13" y="9" width="3" height="8" rx="1" fill="#F59E0B" />
+        <circle cx="11" cy="11" r="8.5" fill="none" stroke="#0F766E" stroke-width="1.8" />
+        <line x1="17.2" y1="17.2" x2="22" y2="22" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+
+      <text x="282" y="177" text-anchor="middle" class="sans" font-size="12" font-weight="800" fill="#1E293B">Prefix features</text>
+      <text x="282" y="196" text-anchor="middle" class="sans" font-size="9.6" font-weight="700" fill="#334155">steps 1 … <tspan font-style="italic">k</tspan> only</text>
+      <text x="282" y="213" text-anchor="middle" class="sans" font-size="9.3" fill="#475569"><tspan class="mono" font-weight="700" fill="#0F766E">beh_</tspan> actions, errors,</text>
+      <text x="282" y="228" text-anchor="middle" class="sans" font-size="9.3" fill="#475569">edits, tests, repeats</text>
+      <text x="282" y="244" text-anchor="middle" class="sans" font-size="9.3" fill="#475569"><tspan class="mono" font-weight="700" fill="#B45309">cost_</tspan> tokens so far</text>
+    </g>
+
+    <rect x="400" y="110" width="220" height="172" rx="40" fill="none" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.6" />
+
+    <path d="M 368 196 Q 384 162 405 151" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowPurple)" />
+    <path d="M 368 196 Q 384 230 405 241" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowBlue)" />
+
+    <g id="node_remaining_cost" filter="url(#nodeShadow)">
+      <rect x="408" y="116" width="204" height="68" rx="34" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.7" />
+      <circle cx="442" cy="150" r="17" fill="#EDE9FE" />
+      <g transform="translate(433, 140)">
+        <line x1="3" y1="2" x2="15" y2="2" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="3" y1="18" x2="15" y2="18" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 4.5 2 C 4.5 7.5 9 9.5 9 10 C 9 10.5 4.5 12.5 4.5 18 L 13.5 18 C 13.5 12.5 9 10.5 9 10 C 9 9.5 13.5 7.5 13.5 2 Z" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M 6.5 16.5 L 11.5 16.5 L 9 13.5 Z" fill="#F59E0B" />
+        <circle cx="9" cy="7" r="1.2" fill="#F59E0B" />
+      </g>
+
+      <text x="466" y="144" class="sans" font-size="11.2" font-weight="800" fill="#4C1D95">Remaining-cost head</text>
+      <text x="466" y="162" class="sans" font-size="8.9" fill="#5B21B6"><tspan font-style="italic" font-weight="800" fill="#6D28D9">ĉ<tspan dy="2" font-size="7.2">k</tspan><tspan dy="-2"> </tspan></tspan>= predicted remaining tokens</text>
+    </g>
+
+    <line x1="510" y1="184" x2="510" y2="205" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrowPurple)" />
+    <text x="517" y="198" class="sans" font-size="8.8" font-style="italic" font-weight="700" fill="#6D28D9">ĉ<tspan dy="1.5" font-size="7">k</tspan></text>
+
+    <g id="node_success_head" filter="url(#nodeShadow)">
+      <rect x="408" y="208" width="204" height="68" rx="34" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.7" />
+      <circle cx="442" cy="242" r="17" fill="#DBEAFE" />
+      <g transform="translate(432, 232)">
+        <circle cx="10" cy="10" r="8.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
+        <circle cx="10" cy="10" r="5" fill="#93C5FD" stroke="#2563EB" stroke-width="1.2" />
+        <circle cx="10" cy="10" r="2" fill="#F59E0B" />
+        <line x1="15.5" y1="4.5" x2="11" y2="9" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+
+      <text x="466" y="236" class="sans" font-size="11.2" font-weight="800" fill="#1E3A8A">Success head</text>
+      <text x="466" y="254" class="sans" font-size="9.1" fill="#1E40AF"><tspan font-style="italic" font-weight="800" fill="#1D4ED8">p'<tspan dy="2" font-size="7.2">k</tspan><tspan dy="-2"> </tspan></tspan>= P(success | prefix, <tspan font-style="italic" font-weight="700">ĉ<tspan dy="2" font-size="7.2">k</tspan><tspan dy="-2">)</tspan></tspan></text>
+    </g>
+
+    <path d="M 612 150 Q 629 162 642 192" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowPurple)" />
+    <path d="M 612 242 Q 629 230 642 200" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowBlue)" />
+
+    <g id="node_value_rule" filter="url(#amberGlow)">
+      <path d="M 732 108 L 822 196 L 732 284 L 642 196 Z" fill="url(#diamondGrad)" stroke="#EA580C" stroke-width="2.2" stroke-linejoin="round" />
+
+      <circle cx="732" cy="148" r="15" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2" />
+      <g transform="translate(720, 137)">
+        <line x1="12" y1="3" x2="12" y2="19" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" />
+        <line x1="8" y1="19" x2="16" y2="19" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="4" y1="7" x2="20" y2="5" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 1.5 12 Q 4 15 6.5 12 Z" fill="#3B82F6" />
+        <line x1="4" y1="7" x2="4" y2="12" stroke="#D97706" stroke-width="1.1" />
+        <path d="M 17.5 10 Q 20 13 22.5 10 Z" fill="#8B5CF6" />
+        <line x1="20" y1="5" x2="20" y2="10" stroke="#D97706" stroke-width="1.1" />
+      </g>
+
+      <text x="732" y="178" text-anchor="middle" class="sans" font-size="12.5" font-weight="800" fill="#9A3412">Value rule</text>
+
+      <rect x="667" y="188" width="130" height="28" rx="14" fill="#FFFFFF" stroke="#FB923C" stroke-width="1.3" />
+      <text x="732" y="206" text-anchor="middle" class="sans" font-size="10.5" font-weight="800" fill="#C2410C">
+        stop if <tspan font-style="italic">p'<tspan dy="2" font-size="8">k</tspan><tspan dy="-2"> / ĉ</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2"> &lt; τ</tspan></tspan>
+      </text>
+    </g>
+
+    <path d="M 822 196 Q 842 166 864 154" fill="none" stroke="#059669" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowGreen)" />
+    <path d="M 822 196 Q 842 226 868 237" fill="none" stroke="#EA580C" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowOrange)" />
+
+    <g id="node_continue" filter="url(#nodeShadow)">
+      <path d="M 866 124 L 958 124 L 982 154 L 958 184 L 866 184 L 880 154 Z" fill="#ECFDF5" stroke="#10B981" stroke-width="1.7" stroke-linejoin="round" />
+      <circle cx="920" cy="144" r="10.5" fill="#D1FAE5" />
+      <path d="M 917.5 139.5 L 925 144 L 917.5 148.5 Z" fill="#059669" />
+      <text x="920" y="173" text-anchor="middle" class="sans" font-size="11.2" font-weight="800" fill="#065F46">Continue</text>
+    </g>
+
+    <g id="node_stop" filter="url(#amberGlow)">
+      <path d="M 895 194 L 949 194 L 972 217 L 972 259 L 949 282 L 895 282 L 872 259 L 872 217 Z" fill="url(#stopOctagonGrad)" stroke="#9A3412" stroke-width="1.6" stroke-linejoin="round" />
+      <g transform="translate(910, 203)">
+        <circle cx="12" cy="3" r="2.6" fill="#FDE047" stroke="#B45309" stroke-width="0.8" />
+        <ellipse cx="12" cy="12" rx="8" ry="5.5" fill="#FFFBEB" />
+        <rect x="19" y="10.2" width="2.8" height="3.6" rx="1.2" fill="#FED7AA" />
+        <path d="M 15 7 L 17 4.5 L 18 7.5 Z" fill="#FED7AA" />
+        <circle cx="15.5" cy="10.8" r="1" fill="#9A3412" />
+        <line x1="8" y1="17" x2="8" y2="19.5" stroke="#FFFBEB" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="15.5" y1="17" x2="15.5" y2="19.5" stroke="#FFFBEB" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+      <text x="922" y="240" text-anchor="middle" class="sans" font-size="12" font-weight="800" fill="#FFFFFF">Stop</text>
+      <text x="922" y="257" text-anchor="middle" class="sans" font-size="9.2" font-weight="600" fill="#FFEDD5">save remaining</text>
+      <text x="922" y="269" text-anchor="middle" class="sans" font-size="9.2" font-weight="600" fill="#FFEDD5">tokens</text>
+    </g>
+  </g>
+
+  <g id="offline_zone">
+    <rect x="20" y="311" width="78" height="22" rx="11" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2" />
+    <circle cx="32" cy="322" r="3.5" fill="none" stroke="#334155" stroke-width="1.6" />
+    <circle cx="32" cy="322" r="1.2" fill="#334155" />
+    <text x="40" y="325.5" class="sans" font-size="9.5" font-weight="800" fill="#334155" letter-spacing="0.4">OFFLINE</text>
+    <text x="107" y="326" class="sans" font-size="10.5" font-weight="600" fill="#475569">·   per fold, the test agent never enters train or calibration (main protocol)</text>
+
+    <g id="node_holdout" filter="url(#nodeShadow)">
+      <path d="M 24 346 L 254 346 L 254 382 A 8 8 0 0 0 254 398 L 254 434 L 24 434 L 24 398 A 8 8 0 0 0 24 382 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" />
+      <line x1="78" y1="350" x2="78" y2="430" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3" />
+
+      <circle cx="52" cy="390" r="17" fill="#F1F5F9" />
+      <g transform="translate(42, 380)">
+        <path d="M 10 1.5 L 18 4.5 L 18 10.5 C 18 15 14.5 18 10 19.5 C 5.5 18 2 15 2 10.5 L 2 4.5 Z" fill="#E2E8F0" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="10" cy="8.5" r="2.3" fill="#475569" />
+        <path d="M 6.2 14.2 Q 10 11.5 13.8 14.2" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+
+      <text x="90" y="372" class="sans" font-size="11.5" font-weight="800" fill="#1E293B">Hold out one agent</text>
+      <text x="90" y="392" class="sans" font-size="9.6" fill="#475569">P1: 12 folds (tasks seen)</text>
+      <text x="90" y="410" class="sans" font-size="9.6" fill="#475569">P2: 60 folds (tasks unseen)</text>
+    </g>
+
+    <line x1="256" y1="390" x2="291" y2="390" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowSlate)" />
+
+    <path d="M 139 434 L 139 442 Q 139 450 147 450 L 805 450 Q 813 450 813 442 L 813 436" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrowSlate)" />
+
+    <g id="node_train_runs" filter="url(#nodeShadow)">
+      <rect x="294" y="346" width="328" height="88" rx="44" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.6" />
+      <circle cx="336" cy="390" r="19" fill="#EDE9FE" />
+      <g transform="translate(325, 380)">
+        <circle cx="11" cy="4" r="2.5" fill="#7C3AED" />
+        <circle cx="5.5" cy="14" r="2.5" fill="#3B82F6" />
+        <circle cx="16.5" cy="14" r="2.5" fill="#8B5CF6" />
+        <line x1="10" y1="6.2" x2="6.5" y2="11.8" stroke="#6D28D9" stroke-width="1.5" />
+        <line x1="12" y1="6.2" x2="15.5" y2="11.8" stroke="#6D28D9" stroke-width="1.5" />
+      </g>
+
+      <text x="366" y="372" class="sans" font-size="11.5" font-weight="800" fill="#1E293B">Train runs  ·  other agents</text>
+      <text x="366" y="392" class="sans" font-size="9.6" fill="#475569">LightGBM heads for <tspan font-style="italic" font-weight="700">p'</tspan> and <tspan font-style="italic" font-weight="700">ĉ</tspan></text>
+      <text x="366" y="410" class="sans" font-size="9.6" fill="#475569"><tspan font-style="italic" font-weight="700">ĉ</tspan> cross-fitted by task before it enters <tspan font-style="italic" font-weight="700">p'</tspan></text>
+    </g>
+
+    <line x1="510" y1="346" x2="510" y2="284" stroke="#7C3AED" stroke-width="1.7" stroke-dasharray="4.5,3.5" stroke-linecap="round" marker-end="url(#arrowPurple)" />
+    <g transform="translate(492, 302)">
+      <rect x="0" y="0" width="36" height="18" rx="9" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" />
+      <text x="18" y="12.5" text-anchor="middle" class="sans" font-size="9.2" font-style="italic" font-weight="800" fill="#6D28D9">fit</text>
+    </g>
+
+    <g id="node_calibration_runs" filter="url(#nodeShadow)">
+      <rect x="652" y="346" width="322" height="88" rx="44" fill="#FFFFFF" stroke="#F97316" stroke-width="1.6" />
+      <circle cx="694" cy="390" r="19" fill="#FFEDD5" />
+      <g transform="translate(683, 380)">
+        <line x1="3" y1="6" x2="19" y2="6" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="14" cy="6" r="2.6" fill="#F97316" stroke="#9A3412" stroke-width="1.1" />
+        <line x1="3" y1="14" x2="19" y2="14" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="8" cy="14" r="2.6" fill="#FBBF24" stroke="#9A3412" stroke-width="1.1" />
+      </g>
+
+      <text x="724" y="372" class="sans" font-size="11.5" font-weight="800" fill="#1E293B">Calibration runs  ·  other agents</text>
+      <text x="724" y="392" class="sans" font-size="9.6" fill="#475569"><tspan font-style="italic" font-weight="700">τ</tspan> = weighted quantile that keeps <tspan font-style="italic" font-weight="700">ρ*</tspan></text>
+      <text x="724" y="410" class="sans" font-size="9.6" fill="#475569">of successful runs running (<tspan font-style="italic" font-weight="700">ρ*</tspan> = 0.90, 0.95)</text>
+    </g>
+
+    <line x1="732" y1="346" x2="732" y2="287" stroke="#EA580C" stroke-width="1.7" stroke-dasharray="4.5,3.5" stroke-linecap="round" marker-end="url(#arrowOrange)" />
+    <g transform="translate(708, 302)">
+      <rect x="0" y="0" width="48" height="18" rx="9" fill="#FFFBEB" stroke="#EA580C" stroke-width="1.2" />
+      <text x="24" y="12.5" text-anchor="middle" class="sans" font-size="9.2" font-style="italic" font-weight="800" fill="#C2410C">set τ</text>
+    </g>
+  </g>
+</svg>

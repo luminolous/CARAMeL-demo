@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CARAMeL demo, run replay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFBF5}
+a{color:#92400E}a:hover{color:#78350F}
+.nav a{text-decoration:none}
+input[type=range]{accent-color:#D97706}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 2000px; background: #FFFBF5; font-family: Nunito, system-ui, sans-serif; color: #1E293B">
+
+<header class="nav" style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="9" fill="#D97706"/><path d="M6 14 Q12 9 20 12 Q28 8 34 13 L34 12 Q34 6 28 6 L12 6 Q6 6 6 12 Z" fill="#FEF3C7"/><circle cx="15" cy="22" r="2.4" fill="#451A03"/><circle cx="25" cy="22" r="2.4" fill="#451A03"/><path d="M17 27 Q20 30 23 27" stroke="#451A03" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 24px; color: #B45309">CARAMeL</span>
+  </a>
+  <nav style="display: flex; flex-wrap: wrap; gap: 6px; font-weight: 700; font-size: 15px">
+    <a href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Ringkasan</a>
+    <a href="Workflow.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">How it works</a>
+    <a href="Replay.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #FDE68A; color: #78350F">Run Replay</a>
+    <a href="Explorer.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Trade-off Explorer</a>
+    <a href="Live.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #334155">Live</a>
+  </nav>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 48px">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+    <div>
+      <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 40px">Run Replay</h1>
+      <p style="margin: 6px 0 0; color: #475569; font-size: 16px">Step through a recorded run and see when each rule would stop it. The outcome stays hidden until the last step.</p>
+    </div>
+    <span style="font-size: 12px; font-weight: 800; color: #475569; background: #E2E8F0; padding: 6px 12px; border-radius: 999px">REPLAY OF A RECORDED RUN · MOCKUP VALUES</span>
+  </div>
+
+  <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+    <sc-for list="{{runs}}" as="r" hint-placeholder-count="3">
+      <button onClick="{{r.pick}}" style="{{r.cardStyle}}">
+        <span style="display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; color: {{r.tagColor}}">{{r.tag}}</span>
+        <span style="display: block; margin-top: 6px; font-weight: 800; font-size: 16px">{{r.agent}}</span>
+        <span style="display: block; margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #475569">{{r.task}} · {{r.T}} steps</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: 18px; background: #FFFFFF; border: 2px solid #1E293B; border-radius: 20px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px">
+    <div style="flex: 1 1 200px"><div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #475569"><span>STEP</span><span>{{k}} / [step limit]</span></div><div style="margin-top: 6px; height: 8px; border-radius: 999px; background: #F1F5F9"><div style="width: {{stepPct}}; height: 8px; border-radius: 999px; background: #1E293B"></div></div></div>
+    <div style="flex: 1 1 200px"><div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #475569"><span>TOKENS USED</span><span>{{used}} Mtok / budget {{budget}}</span></div><div style="margin-top: 6px; height: 8px; border-radius: 999px; background: #F1F5F9"><div style="width: {{budPct}}; height: 8px; border-radius: 999px; background: {{budColor}}"></div></div></div>
+    <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 800; color: #475569">MONITOR</span><span style="{{pill}}">{{pillText}}</span></div>
+  </div>
+
+  <sc-if value="{{dStopped}}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top: 14px; background: #EA580C; color: #FFFFFF; border-radius: 20px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; box-shadow: 0 5px 0 #9A3412">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3 L27 3 L37 13 L37 27 L27 37 L13 37 L3 27 L3 13 Z" fill="#FFFFFF"/><rect x="11" y="18" width="18" height="4" rx="2" fill="#EA580C"/></svg>
+      <div style="flex: 1 1 300px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 20px">Value rule stops the run at step {{stopD}}</p><p style="margin: 2px 0 0; font-size: 14px; color: #FFEDD5">Low expected value: likely expensive, and success is not likely enough to justify the remaining tokens. p' {{pStop}} / ĉ {{cStop}} = {{rStop}} &lt; τ {{tauD}}</p></div>
+      <span style="font-size: 13px; font-weight: 800; background: #9A3412; padding: 8px 12px; border-radius: 12px">Replay continues to show the rest</span>
+    </div>
+  </sc-if>
+
+  <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <section style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 2px solid #1E293B; border-radius: 24px; padding: 22px; box-shadow: 0 6px 0 #FCD34D">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <button onClick="{{prev}}" aria-label="Previous step" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #1E293B; background: #FFFFFF; font-weight: 800; font-size: 18px">‹</button>
+        <button onClick="{{next}}" aria-label="Next step" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #1E293B; background: #FDE68A; font-weight: 800; font-size: 18px">›</button>
+        <button onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: #D97706; color: #FFFFFF; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 0 #92400E">
+          <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#FFFFFF"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#FFFFFF"/></svg></sc-if>
+          <sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z" fill="#FFFFFF"/></svg></sc-if>
+          {{playLabel}}</button>
+        <label for="stepRange" style="font-weight: 800; font-size: 15px; min-width: 110px">Step {{k}} / {{T}}</label>
+        <input id="stepRange" type="range" min="3" max="{{T}}" value="{{k}}" onChange="{{onK}}" style="flex: 1 1 200px">
+      </div>
+      <div style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 14px">
+        <div role="group" aria-label="Playback speed" style="display: flex; background: #F1F5F9; border-radius: 999px; padding: 3px">
+          <sc-for list="{{speeds}}" as="sp" hint-placeholder-count="3"><button onClick="{{sp.pick}}" aria-pressed="{{sp.on}}" style="{{sp.style}}">{{sp.label}}</button></sc-for>
+        </div>
+        <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px"><input type="checkbox" checked="{{pauseAtStop}}" onChange="{{togglePause}}" style="width: 18px; height: 18px; accent-color: #EA580C">Pause when a rule stops the run</label>
+      </div>
+      <h2 style="margin: 20px 0 4px; font-size: 15px; font-weight: 800; color: #1D4ED8">Success head p'ₖ <span style="font-weight: 600; color: #64748B">· threshold rule (b) stops below the dashed line</span></h2>
+      <svg viewBox="0 0 800 130" style="width: 100%; height: auto; display: block" role="img" aria-label="p prime over steps">
+        <rect x="0" y="0" width="800" height="130" rx="12" fill="#EFF6FF"/>
+        <line x1="0" x2="800" y1="{{tauBy}}" y2="{{tauBy}}" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <polyline points="{{pPts}}" fill="none" stroke="#CBD5E1" stroke-width="3"/>
+        <polyline points="{{pPtsNow}}" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="{{curX}}" x2="{{curX}}" y1="0" y2="130" stroke="#1E293B" stroke-width="1.5"/>
+        <sc-if value="{{hasStopB}}" hint-placeholder-val="{{ false }}"><line x1="{{stopBx}}" x2="{{stopBx}}" y1="0" y2="130" stroke="#1D4ED8" stroke-width="3"/></sc-if>
+      </svg>
+      <h2 style="margin: 16px 0 4px; font-size: 15px; font-weight: 800; color: #6D28D9">Remaining-cost head ĉₖ (Mtok) <span style="font-weight: 600; color: #64748B">· dashed grey = actual remaining tokens</span></h2>
+      <svg viewBox="0 0 800 130" style="width: 100%; height: auto; display: block" role="img" aria-label="predicted and actual remaining tokens">
+        <rect x="0" y="0" width="800" height="130" rx="12" fill="#F5F3FF"/>
+        <polyline points="{{aPts}}" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <polyline points="{{cPts}}" fill="none" stroke="#DDD6FE" stroke-width="3"/>
+        <polyline points="{{cPtsNow}}" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="{{curX}}" x2="{{curX}}" y1="0" y2="130" stroke="#1E293B" stroke-width="1.5"/>
+      </svg>
+      <h2 style="margin: 16px 0 4px; font-size: 15px; font-weight: 800; color: #C2410C">Value p'ₖ / ĉₖ (log scale) <span style="font-weight: 600; color: #64748B">· value rule (d) stops below τ, watch zone below 1.5τ</span></h2>
+      <svg viewBox="0 0 800 130" style="width: 100%; height: auto; display: block" role="img" aria-label="ratio of p prime to c hat against tau">
+        <rect x="0" y="0" width="800" height="130" rx="12" fill="#FFF7ED"/>
+        <rect x="0" y="{{watchY}}" width="800" height="{{watchH}}" fill="#FEF3C7"/>
+        <line x1="0" x2="800" y1="{{tauDy}}" y2="{{tauDy}}" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <polyline points="{{rPts}}" fill="none" stroke="#FED7AA" stroke-width="3"/>
+        <polyline points="{{rPtsNow}}" fill="none" stroke="#EA580C" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="{{curX}}" x2="{{curX}}" y1="0" y2="130" stroke="#1E293B" stroke-width="1.5"/>
+        <sc-if value="{{hasStopD}}" hint-placeholder-val="{{ false }}"><line x1="{{stopDx}}" x2="{{stopDx}}" y1="0" y2="130" stroke="#EA580C" stroke-width="3"/></sc-if>
+      </svg>
+      <p style="margin: 8px 0 0; font-size: 13px; color: #64748B">Grey trace = the rest of the recorded run. Vertical marks: blue = (b) stops, orange = (d) stops.</p>
+    </section>
+
+    <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border: 2px solid #1E293B; border-radius: 24px; padding: 20px">
+        <p style="margin: 0; font-size: 13px; font-weight: 800; color: #64748B">MONITOR INSPECTOR · STEP {{k}}</p>
+        <p style="margin: 12px 0 6px; font-size: 12px; font-weight: 800; color: #0F766E">1 · PREFIX FEATURES (steps 1 … {{k}})</p>
+        <sc-for list="{{feats}}" as="f" hint-placeholder-count="6">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 13.5px; border-bottom: 1px dashed #E2E8F0"><span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: {{f.gc}}">{{f.g}}</span> {{f.n}}</span><b>{{f.v}}</b></div>
+        </sc-for>
+        <p style="margin: 14px 0 6px; font-size: 12px; font-weight: 800; color: #6D28D9">2 · HEADS</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <div style="background: #F5F3FF; border-radius: 12px; padding: 10px"><span style="font-size: 12px; font-weight: 800; color: #6D28D9">ĉₖ (Mtok)</span><span style="display: block; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 700; color: #6D28D9">{{cNow}}</span></div>
+          <div style="background: #EFF6FF; border-radius: 12px; padding: 10px"><span style="font-size: 12px; font-weight: 800; color: #1D4ED8">p'ₖ (uses ĉₖ)</span><span style="display: block; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 700; color: #1D4ED8">{{pNow}}</span></div>
+        </div>
+        <p style="margin: 10px 0 4px; font-size: 12px; color: #475569">What drove p'ₖ (share of feature contribution)</p>
+        <div style="display: flex; height: 12px; border-radius: 999px; overflow: hidden"><div style="width: 61%; background: #14B8A6"></div><div style="width: 22%; background: #F59E0B"></div><div style="width: 17%; background: #8B5CF6"></div></div>
+        <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #475569"><span>behaviour 0.61</span><span>cost 0.22</span><span>ĉ 0.16</span></div>
+        <p style="margin: 14px 0 6px; font-size: 12px; font-weight: 800; color: #C2410C">3 · VALUE RULE</p>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #FFF7ED; border-radius: 12px; padding: 10px 12px">{{pNow}} / {{cNow}} = <b>{{rNow}}</b> {{cmpSign}} τ {{tauD}}</div>
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+          <div style="{{dChip}}">Value rule (d): {{dText}}</div>
+          <div style="{{bChip}}">Threshold (b) p' &lt; {{tauB}}: {{bText}}</div>
+        </div>
+      </div>
+
+      <div style="{{outStyle}}">
+        <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.5px">OUTCOME</p>
+        <p style="margin: 6px 0 0; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 700">{{outTitle}}</p>
+        <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">{{outText}}</p>
+      </div>
+    </aside>
+  </div>
+
+  <section style="margin-top: 22px; background: #1E293B; color: #E2E8F0; border-radius: 24px; padding: 20px 22px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center">
+      <p style="margin: 0; font-size: 13px; font-weight: 800; color: #FCD34D">AGENT LOG · LAST 4 STEPS</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 800"><span style="color: #94A3B8">● info</span><span style="color: #FCD34D">● scaffold warning</span><span style="color: #F87171">● limit</span><span style="color: #FDBA74">● monitor</span></div>
+    </div>
+    <sc-for list="{{log}}" as="s" hint-placeholder-count="4">
+      <div style="margin-top: 12px; border-left: 4px solid {{s.bar}}; background: #0F172A; border-radius: 12px; padding: 12px 14px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12.5px"><b style="color: #FFFFFF">Step #{{s.k}}</b><span style="color: #94A3B8; font-family: 'JetBrains Mono', monospace">tokens {{s.tin}}K in / {{s.tout}}K out · p' {{s.p}} · ĉ {{s.c}} · <span style="color: {{s.dc}}">{{s.dec}}</span></span></div>
+        <p style="margin: 8px 0 0; font-size: 13.5px; color: #CBD5E1"><b style="color: #A5B4FC">THOUGHT</b> {{s.thought}}</p>
+        <p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FDE68A; overflow-wrap: anywhere">$ {{s.cmd}}</p>
+        <p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #94A3B8; overflow-wrap: anywhere">↳ rc={{s.rc}} · {{s.out}}</p>
+        <sc-if value="{{s.hasEv}}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 12.5px; font-weight: 800; color: {{s.evc}}">⚑ {{s.ev}}</p></sc-if>
+      </div>
+    </sc-for>
+    <p style="margin: 10px 0 0; font-size: 11.5px; color: #94A3B8">Public replay shows short snippets only, not the full trajectory.</p>
+  </section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { run: 0, k: 19, playing: false, speed: 1, pauseAtStop: true }; }
+  componentWillUnmount() { clearInterval(this.timer); }
+  stopPlay() { clearInterval(this.timer); this.timer = null; this.setState({ playing: false }); }
+  startPlay(speed) {
+    clearInterval(this.timer);
+    const S = this._s; if (this.state.k >= S.T) this.setState({ k: 3 });
+    this.setState({ playing: true });
+    this.timer = setInterval(() => {
+      const S = this._s, k = this.state.k;
+      if (k >= S.T) { this.stopPlay(); return; }
+      const nk = k + 1; this.setState({ k: nk });
+      if (nk >= S.T || (this.state.pauseAtStop && (nk === S.stopD || nk === S.stopB))) this.stopPlay();
+    }, 650 / speed);
+  }
+  renderVals() {
+    const RUNS = [
+      { tag: 'ONLY THE VALUE RULE STOPS', tagColor: '#C2410C', agent: 'gpt-5-mini', task: 'django__django-13158', T: 29, p0: .77, p1: .62, c0: .39, c1: 4.6, act: 1.2, tauD: .235, tauB: .45, ok: false, noEdit: true, budget: 2.5, ev: { 7: ['Format error: no bash block, message returned to the model', '#FCD34D'], 12: ['Command timed out, output returned to the model', '#FCD34D'] } },
+      { tag: 'ONLY THE THRESHOLD STOPS', tagColor: '#1D4ED8', agent: 'glm-5-high', task: 'django__django-16256', T: 110, p0: .70, p1: .35, c0: .30, c1: .90, act: 2.8, tauD: .23, tauB: .42, ok: false, budget: 3.5, ev: { 40: ['Format error: two bash blocks, message returned to the model', '#FCD34D'] } },
+      { tag: 'A GOOD RUN CUT TOO EARLY', tagColor: '#047857', agent: 'deepseek-3-2-high', task: 'sample successful run', T: 78, p0: .72, p1: .70, c0: .50, c1: 9.0, act: 1.65, tauD: .23, tauB: .45, ok: true, budget: 2.5, ev: {} }
+    ];
+    const STEPS = [
+      ['Let me look at the repository layout first.', 'ls', 'AUTHORS  CONTRIBUTING.rst  django  docs  tests …'],
+      ['I should find where none() is defined on QuerySet.', 'grep -rn "def none" django/db/models/query.py', '918:    def none(self):'],
+      ['Read the method and the code around it.', 'sed -n 910,940p django/db/models/query.py', 'def none(self): … clone.query.set_empty() …'],
+      ['Combined queries may skip the empty check. Check the compiler.', 'grep -rn "combinator" django/db/models/sql/compiler.py', '433: if self.query.combinator: …'],
+      ['Write a small script to reproduce the bug.', 'cat > repro.py << EOF … EOF && python repro.py', 'Traceback … ImproperlyConfigured: settings are not configured'],
+      ['Run the related tests to see the current state.', 'cd tests && python runtests.py queries -v 1', 'FAILED (failures=2) … test_union_none …'],
+      ['Check what changed so far.', 'git diff', '(no output)']
+    ];
+    const ri = this.state.run, R = RUNS[ri], T = R.T;
+    const k = Math.min(Math.max(this.state.k, 3), T);
+    const ks = []; for (let i = 3; i <= T; i++) ks.push(i);
+    const pAt = (i) => { const t = (i - 3) / (T - 3); return R.p0 + (R.p1 - R.p0) * t + 0.01 * Math.sin(i * 1.7); };
+    const cAt = (i) => R.c0 + (R.c1 - R.c0) * (i - 3) / (T - 3);
+    const rAt = (i) => pAt(i) / cAt(i);
+    const actAt = (i) => R.act * (1 - (i - 3) / (T - 3));
+    const tin = (i) => 4 + i * 0.75 + 2 * Math.sin(i);
+    const usedAt = (i) => { let s = 0; for (let j = 1; j <= i; j++) s += tin(j) + 0.3; return s / 1000; };
+    const X = (i) => ((i - 3) / (T - 3)) * 780 + 10;
+    const yP = (v) => 122 - (v - 0.2) / 0.7 * 114;
+    const cMax = Math.max(R.c1, R.act) * 1.1, yC = (v) => 122 - v / cMax * 114;
+    const yR = (v) => 122 - Math.log(Math.max(v, 0.04) / 0.04) / Math.log(100) * 114;
+    const pts = (f, y, upTo) => ks.filter((i) => i <= upTo).map((i) => X(i).toFixed(1) + ',' + y(f(i)).toFixed(1)).join(' ');
+    const stopD = ks.find((i) => rAt(i) < R.tauD), stopB = ks.find((i) => pAt(i) < R.tauB);
+    const dStopped = !!stopD && k >= stopD, bStopped = !!stopB && k >= stopB;
+    this._s = { T, stopD, stopB };
+    const watch = !dStopped && rAt(k) < 1.5 * R.tauD;
+    const chip = (on, c, bg) => 'padding: 9px 12px; border-radius: 12px; font-weight: 800; font-size: 13.5px; color: ' + (on ? '#FFFFFF' : c) + '; background: ' + (on ? c : bg);
+    const used = usedAt(k), done = k === T;
+    const edits = R.noEdit ? 0 : Math.max(0, Math.floor((k - 6) / 4)), errs = Math.floor(k / 5), tests = Math.floor(k / 9);
+    const decAt = (i) => (stopD && i >= stopD) ? ['stop (d)', '#FDBA74'] : (rAt(i) < 1.5 * R.tauD ? ['watch', '#FCD34D'] : ['continue', '#6EE7B7']);
+    return {
+      runs: RUNS.map((r, i) => ({ ...r, pick: () => { this.stopPlay(); this.setState({ run: i, k: 3 }); }, cardStyle: 'text-align: left; padding: 14px 18px; border-radius: 18px; background: ' + (i === ri ? '#FEF3C7' : '#FFFFFF') + '; border: 2px solid ' + (i === ri ? '#D97706' : '#E2E8F0') + '; box-shadow: ' + (i === ri ? '0 5px 0 #D97706' : 'none') + '; color: #1E293B' })),
+      k, T, playing: this.state.playing, notPlaying: !this.state.playing,
+      playLabel: this.state.playing ? 'Pause' : (k >= T ? 'Replay' : 'Play'),
+      togglePlay: () => this.state.playing ? this.stopPlay() : this.startPlay(this.state.speed),
+      speeds: [0.5, 1, 2].map((v) => ({ label: v + '×', on: this.state.speed === v, pick: () => { this.setState({ speed: v }); if (this.state.playing) this.startPlay(v); },
+        style: 'min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; font-weight: 800; font-size: 13px; background: ' + (this.state.speed === v ? '#1E293B' : 'transparent') + '; color: ' + (this.state.speed === v ? '#FFFFFF' : '#334155') })),
+      pauseAtStop: this.state.pauseAtStop, togglePause: () => this.setState({ pauseAtStop: !this.state.pauseAtStop }),
+      onK: (e) => this.setState({ k: Number(e.target.value) }),
+      prev: () => this.setState({ k: Math.max(3, k - 1) }), next: () => this.setState({ k: Math.min(T, k + 1) }),
+      stepPct: Math.min(100, k / 250 * 100).toFixed(1) + '%',
+      used: used.toFixed(2), budget: R.budget.toFixed(1), budPct: Math.min(100, used / R.budget * 100).toFixed(1) + '%', budColor: used >= R.budget ? '#DC2626' : '#8B5CF6',
+      pill: 'padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; color: ' + (dStopped ? '#FFFFFF' : watch ? '#78350F' : '#065F46') + '; background: ' + (dStopped ? '#EA580C' : watch ? '#FDE68A' : '#D1FAE5'),
+      pillText: dStopped ? 'Stop' : watch ? 'Near threshold' : 'Continue',
+      dStopped, stopD: stopD || 0, pStop: stopD ? pAt(stopD).toFixed(2) : '', cStop: stopD ? cAt(stopD).toFixed(2) : '', rStop: stopD ? rAt(stopD).toFixed(3) : '',
+      pPts: pts(pAt, yP, T), pPtsNow: pts(pAt, yP, k), cPts: pts(cAt, yC, T), cPtsNow: pts(cAt, yC, k), aPts: pts(actAt, yC, T),
+      rPts: pts(rAt, yR, T), rPtsNow: pts(rAt, yR, k),
+      curX: X(k).toFixed(1), tauBy: yP(R.tauB).toFixed(1), tauDy: yR(R.tauD).toFixed(1),
+      watchY: yR(1.5 * R.tauD).toFixed(1), watchH: (yR(R.tauD) - yR(1.5 * R.tauD)).toFixed(1),
+      hasStopD: !!stopD, stopDx: stopD ? X(stopD).toFixed(1) : 0, hasStopB: !!stopB, stopBx: stopB ? X(stopB).toFixed(1) : 0,
+      feats: [
+        { g: 'beh_', gc: '#0F766E', n: 'steps so far', v: k }, { g: 'beh_', gc: '#0F766E', n: 'file edits so far', v: edits },
+        { g: 'beh_', gc: '#0F766E', n: 'commands with error', v: errs }, { g: 'beh_', gc: '#0F766E', n: 'test runs', v: tests },
+        { g: 'beh_', gc: '#0F766E', n: 'repeated commands', v: (0.03 + k * 0.002).toFixed(2) },
+        { g: 'cost_', gc: '#B45309', n: 'tokens used (Mtok)', v: used.toFixed(2) }, { g: 'cost_', gc: '#B45309', n: 'last-step input (K)', v: tin(k).toFixed(1) }
+      ],
+      pNow: pAt(k).toFixed(2), cNow: cAt(k).toFixed(2), rNow: rAt(k).toFixed(3), cmpSign: rAt(k) < R.tauD ? '<' : '≥', tauD: R.tauD.toFixed(3), tauB: R.tauB.toFixed(2),
+      dChip: chip(dStopped, '#EA580C', '#FFF7ED'), dText: dStopped ? 'STOP at step ' + stopD : 'continue',
+      bChip: chip(bStopped, '#1D4ED8', '#EFF6FF'), bText: bStopped ? 'STOP at step ' + stopB : 'continue',
+      log: ks.filter((i) => i <= k).slice(-4).reverse().map((i) => { const s = STEPS[i % STEPS.length], e = R.ev[i], d = decAt(i), mon = stopD === i; return {
+        k: i, thought: s[0], cmd: s[1], out: s[2], rc: s[2].indexOf('FAILED') >= 0 || s[2].indexOf('Traceback') >= 0 ? 1 : 0,
+        tin: tin(i).toFixed(1), tout: (0.2 + 0.1 * (i % 3)).toFixed(1), p: pAt(i).toFixed(2), c: cAt(i).toFixed(2), dec: d[0], dc: d[1],
+        hasEv: !!e || mon, ev: mon ? 'Monitor: value rule stop, p\'/ĉ below τ' : (e ? e[0] : ''), evc: mon ? '#FDBA74' : (e ? e[1] : '#94A3B8'),
+        bar: mon ? '#EA580C' : (e ? e[1] : '#334155') }; }),
+      outStyle: 'border-radius: 24px; padding: 18px 20px; border: 2px ' + (done ? 'solid ' + (R.ok ? '#059669' : '#9A3412') : 'dashed #CBD5E1') + '; background: ' + (done ? (R.ok ? '#ECFDF5' : '#FFF7ED') : '#F8FAFC') + '; color: ' + (done ? (R.ok ? '#065F46' : '#9A3412') : '#64748B'),
+      outTitle: done ? (R.ok ? 'Resolved' : 'Unresolved') : 'Hidden until step ' + T,
+      outText: done ? (R.ok ? (stopD ? 'The value rule stopped this run at step ' + stopD + ', so it cut a run that would have succeeded.' : 'Both rules let it finish.') : (stopD || stopB ? 'Stopping saved the tokens after the stop step.' : 'Neither rule stopped it.')) : 'Step to the end of the run to reveal whether the agent fixed the task.'
+    };
+  }
+}
+</script>
+</body>
+</html>
