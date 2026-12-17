@@ -1,0 +1,1949 @@
+{
+  "meta": {
+    "generated_at": "2026-12-17T04:02:58+00:00",
+    "source": [
+      "results/x1_main/2026-11-24_x1/metrics.csv",
+      "results/x1_main/2026-11-24_x1/per_agent.csv",
+      "results/x3_validity/2026-12-01_x3_r6/R6_10/eval_metrics.csv",
+      "results/x3_validity/2026-12-01_x3_r6/R6_10/eval_gains.csv",
+      "results/x3_validity/2026-12-01_x3_r6/R6_25/eval_metrics.csv",
+      "results/x3_validity/2026-12-01_x3_r6/R6_25/eval_gains.csv"
+    ],
+    "scheme": "P2"
+  },
+  "targets": [
+    0.9,
+    0.95
+  ],
+  "calibrations": [
+    "other_agents",
+    "test_agent_10",
+    "test_agent_25"
+  ],
+  "rows": [
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "a",
+      "savings_pct": 18.7768,
+      "savings_ci": [
+        16.5966,
+        21.1572
+      ],
+      "recall": 0.905074,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.757143
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "b",
+      "savings_pct": 18.3481,
+      "savings_ci": [
+        16.1357,
+        20.5522
+      ],
+      "recall": 0.909282,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.745714
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "c",
+      "savings_pct": 27.8081,
+      "savings_ci": [
+        25.2448,
+        30.3721
+      ],
+      "recall": 0.881459,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.631429
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "d",
+      "savings_pct": 27.9335,
+      "savings_ci": [
+        25.2664,
+        30.5936
+      ],
+      "recall": 0.880524,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.64
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "cost_only",
+      "savings_pct": 24.0903,
+      "savings_ci": [
+        21.6921,
+        26.669
+      ],
+      "recall": 0.895955,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.682857
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "budget_token",
+      "savings_pct": 21.6204,
+      "savings_ci": [
+        19.471,
+        23.7638
+      ],
+      "recall": 0.879121,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.591429
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "rule_based",
+      "savings_pct": 86.4105,
+      "savings_ci": [
+        85.3778,
+        87.4089
+      ],
+      "recall": 0.206687,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.04
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "rule": "ocost",
+      "savings_pct": 49.5287,
+      "savings_ci": [
+        46.3117,
+        52.618
+      ],
+      "recall": 0.874679,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.574286
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "a",
+      "savings_pct": 10.4779,
+      "savings_ci": [
+        8.69617,
+        12.2548
+      ],
+      "recall": 0.955343,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.882857
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "b",
+      "savings_pct": 10.4139,
+      "savings_ci": [
+        8.67821,
+        12.2658
+      ],
+      "recall": 0.956044,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.888571
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "c",
+      "savings_pct": 18.0485,
+      "savings_ci": [
+        15.791,
+        20.4709
+      ],
+      "recall": 0.936872,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.774286
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "d",
+      "savings_pct": 17.6634,
+      "savings_ci": [
+        15.4034,
+        20.0442
+      ],
+      "recall": 0.939911,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.791429
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "cost_only",
+      "savings_pct": 13.5329,
+      "savings_ci": [
+        11.599,
+        15.6657
+      ],
+      "recall": 0.948796,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.865714
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "budget_token",
+      "savings_pct": 15.042,
+      "savings_ci": [
+        13.1033,
+        16.9536
+      ],
+      "recall": 0.927052,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.728571
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "rule_based",
+      "savings_pct": 86.4105,
+      "savings_ci": [
+        85.3778,
+        87.4089
+      ],
+      "recall": 0.206687,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.04
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "rule": "ocost",
+      "savings_pct": 38.2597,
+      "savings_ci": [
+        34.9095,
+        41.5859
+      ],
+      "recall": 0.92448,
+      "lowest_agent": {
+        "agent_id": "deepseek-3-2-high",
+        "recall": 0.702857
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_10",
+      "rule": "b",
+      "savings_pct": 19.0302,
+      "savings_ci": [
+        16.5897,
+        21.3856
+      ],
+      "recall": 0.871171,
+      "lowest_agent": {
+        "agent_id": "gpt-5-mini",
+        "recall": 0.782918
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_10",
+      "rule": "d",
+      "savings_pct": 28.1608,
+      "savings_ci": [
+        25.3582,
+        30.8502
+      ],
+      "recall": 0.841711,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.711538
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_10",
+      "rule": "cost_only",
+      "savings_pct": 28.2442,
+      "savings_ci": [
+        25.5706,
+        31.1295
+      ],
+      "recall": 0.833996,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.692308
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_10",
+      "rule": "b",
+      "savings_pct": 19.0302,
+      "savings_ci": [
+        16.5897,
+        21.3856
+      ],
+      "recall": 0.871171,
+      "lowest_agent": {
+        "agent_id": "gpt-5-mini",
+        "recall": 0.782918
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_10",
+      "rule": "d",
+      "savings_pct": 28.1608,
+      "savings_ci": [
+        25.3582,
+        30.8502
+      ],
+      "recall": 0.841711,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.711538
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_10",
+      "rule": "cost_only",
+      "savings_pct": 28.2442,
+      "savings_ci": [
+        25.5706,
+        31.1295
+      ],
+      "recall": 0.833996,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.692308
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_25",
+      "rule": "b",
+      "savings_pct": 16.7456,
+      "savings_ci": [
+        14.6721,
+        18.832
+      ],
+      "recall": 0.898995,
+      "lowest_agent": {
+        "agent_id": "claude-4-5-sonnet-high",
+        "recall": 0.867978
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_25",
+      "rule": "d",
+      "savings_pct": 24.3734,
+      "savings_ci": [
+        21.6624,
+        27.173
+      ],
+      "recall": 0.886369,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.807692
+      }
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_25",
+      "rule": "cost_only",
+      "savings_pct": 23.1903,
+      "savings_ci": [
+        20.5576,
+        26.0258
+      ],
+      "recall": 0.883563,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.791209
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_25",
+      "rule": "b",
+      "savings_pct": 9.76128,
+      "savings_ci": [
+        8.13457,
+        11.3183
+      ],
+      "recall": 0.950666,
+      "lowest_agent": {
+        "agent_id": "claude-4-5-sonnet-high",
+        "recall": 0.91573
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_25",
+      "rule": "d",
+      "savings_pct": 11.2795,
+      "savings_ci": [
+        9.33043,
+        13.1737
+      ],
+      "recall": 0.951134,
+      "lowest_agent": {
+        "agent_id": "kimi-k2-5-high",
+        "recall": 0.90113
+      }
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_25",
+      "rule": "cost_only",
+      "savings_pct": 11.7973,
+      "savings_ci": [
+        9.73788,
+        13.8979
+      ],
+      "recall": 0.949731,
+      "lowest_agent": {
+        "agent_id": "glm-5-high",
+        "recall": 0.903846
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "pair": [
+        "d",
+        "b"
+      ],
+      "value_pp": 9.58538,
+      "ci": [
+        7.41719,
+        11.7045
+      ]
+    },
+    {
+      "target": 0.9,
+      "calibration": "other_agents",
+      "pair": [
+        "d",
+        "cost_only"
+      ],
+      "value_pp": 3.84319,
+      "ci": [
+        2.79373,
+        4.9165
+      ]
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "pair": [
+        "d",
+        "b"
+      ],
+      "value_pp": 7.24954,
+      "ci": [
+        5.30299,
+        9.09248
+      ]
+    },
+    {
+      "target": 0.95,
+      "calibration": "other_agents",
+      "pair": [
+        "d",
+        "cost_only"
+      ],
+      "value_pp": 4.13059,
+      "ci": [
+        2.86426,
+        5.40161
+      ]
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_10",
+      "pair": [
+        "d",
+        "b"
+      ],
+      "value_pp": 9.13056,
+      "ci": [
+        6.90931,
+        11.0729
+      ]
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_10",
+      "pair": [
+        "d",
+        "cost_only"
+      ],
+      "value_pp": -0.0834021,
+      "ci": [
+        -1.24451,
+        1.07595
+      ]
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_10",
+      "pair": [
+        "d",
+        "b"
+      ],
+      "value_pp": 9.13056,
+      "ci": [
+        6.90931,
+        11.0729
+      ]
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_10",
+      "pair": [
+        "d",
+        "cost_only"
+      ],
+      "value_pp": -0.0834021,
+      "ci": [
+        -1.24451,
+        1.07595
+      ]
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_25",
+      "pair": [
+        "d",
+        "b"
+      ],
+      "value_pp": 7.6278,
+      "ci": [
+        5.56173,
+        9.6959
+      ]
+    },
+    {
+      "target": 0.9,
+      "calibration": "test_agent_25",
+      "pair": [
+        "d",
+        "cost_only"
+      ],
+      "value_pp": 1.18312,
+      "ci": [
+        0.131944,
+        2.18082
+      ]
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_25",
+      "pair": [
+        "d",
+        "b"
+      ],
+      "value_pp": 1.51822,
+      "ci": [
+        -0.241352,
+        3.19083
+      ]
+    },
+    {
+      "target": 0.95,
+      "calibration": "test_agent_25",
+      "pair": [
+        "d",
+        "cost_only"
+      ],
+      "value_pp": -0.517827,
+      "ci": [
+        -1.54354,
+        0.478934
+      ]
+    }
+  ],
+  "per_agent": [
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.820896,
+      "savings_pct": 26.775
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.945312,
+      "savings_pct": 21.2626
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.938202,
+      "savings_pct": 9.96555
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.957672,
+      "savings_pct": 21.7503
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.757143,
+      "savings_pct": 24.6226
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.91029,
+      "savings_pct": 7.46398
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.864023,
+      "savings_pct": 20.7057
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "glm-5-high",
+      "recall": 0.92033,
+      "savings_pct": 14.0236
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.923077,
+      "savings_pct": 22.6743
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.982206,
+      "savings_pct": 9.20707
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.940678,
+      "savings_pct": 14.6453
+    },
+    {
+      "target": 0.9,
+      "rule": "a",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.902375,
+      "savings_pct": 23.6543
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.844776,
+      "savings_pct": 26.1974
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.940104,
+      "savings_pct": 20.0067
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.952247,
+      "savings_pct": 8.72326
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.957672,
+      "savings_pct": 21.9398
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.745714,
+      "savings_pct": 26.3783
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.902375,
+      "savings_pct": 8.47451
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.88102,
+      "savings_pct": 18.7892
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "glm-5-high",
+      "recall": 0.928571,
+      "savings_pct": 12.0274
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.934066,
+      "savings_pct": 18.3932
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.985765,
+      "savings_pct": 5.57969
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.949153,
+      "savings_pct": 14.3384
+    },
+    {
+      "target": 0.9,
+      "rule": "b",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.894459,
+      "savings_pct": 24.8042
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.797015,
+      "savings_pct": 25.5436
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.976562,
+      "savings_pct": 5.87707
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.952247,
+      "savings_pct": 7.18342
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.981481,
+      "savings_pct": 6.95078
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.591429,
+      "savings_pct": 35.2663
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.762533,
+      "savings_pct": 18.3835
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.838527,
+      "savings_pct": 23.118
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "glm-5-high",
+      "recall": 0.835165,
+      "savings_pct": 28.4622
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.980769,
+      "savings_pct": 7.01328
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "gpt-5-mini",
+      "recall": 1.0,
+      "savings_pct": 0.3324
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.943503,
+      "savings_pct": 14.8745
+    },
+    {
+      "target": 0.9,
+      "rule": "budget_token",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.897098,
+      "savings_pct": 26.5116
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.823881,
+      "savings_pct": 32.4965
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.979167,
+      "savings_pct": 9.44049
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.935393,
+      "savings_pct": 14.9104
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.973545,
+      "savings_pct": 16.1746
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.631429,
+      "savings_pct": 48.4189
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.812665,
+      "savings_pct": 25.584
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.86119,
+      "savings_pct": 21.6482
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "glm-5-high",
+      "recall": 0.873626,
+      "savings_pct": 31.658
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.865385,
+      "savings_pct": 32.3476
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.893238,
+      "savings_pct": 34.2909
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.949153,
+      "savings_pct": 16.6545
+    },
+    {
+      "target": 0.9,
+      "rule": "c",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.960422,
+      "savings_pct": 16.6712
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.874627,
+      "savings_pct": 25.573
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.992188,
+      "savings_pct": 5.70101
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.955056,
+      "savings_pct": 10.1177
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.981481,
+      "savings_pct": 8.63617
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.682857,
+      "savings_pct": 44.9703
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.791557,
+      "savings_pct": 27.28
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.832861,
+      "savings_pct": 23.2212
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "glm-5-high",
+      "recall": 0.895604,
+      "savings_pct": 26.2117
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.912088,
+      "savings_pct": 22.6236
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.900356,
+      "savings_pct": 29.5782
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.949153,
+      "savings_pct": 13.0005
+    },
+    {
+      "target": 0.9,
+      "rule": "cost_only",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.968338,
+      "savings_pct": 10.8705
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.829851,
+      "savings_pct": 33.1198
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.979167,
+      "savings_pct": 9.03257
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.929775,
+      "savings_pct": 15.26
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.97619,
+      "savings_pct": 15.5368
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.64,
+      "savings_pct": 49.0752
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.815303,
+      "savings_pct": 23.5444
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.847025,
+      "savings_pct": 23.3882
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "glm-5-high",
+      "recall": 0.865385,
+      "savings_pct": 32.5438
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.873626,
+      "savings_pct": 30.3183
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.88968,
+      "savings_pct": 33.3163
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.937853,
+      "savings_pct": 17.8947
+    },
+    {
+      "target": 0.9,
+      "rule": "d",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.963061,
+      "savings_pct": 15.9289
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.773134,
+      "savings_pct": 60.2962
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.971354,
+      "savings_pct": 26.3225
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.946629,
+      "savings_pct": 24.1347
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.970899,
+      "savings_pct": 31.586
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.574286,
+      "savings_pct": 75.7491
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.804749,
+      "savings_pct": 44.9724
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.844193,
+      "savings_pct": 48.2654
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "glm-5-high",
+      "recall": 0.832418,
+      "savings_pct": 58.8516
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.96978,
+      "savings_pct": 26.4196
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "gpt-5-mini",
+      "recall": 1.0,
+      "savings_pct": 3.45427
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.929379,
+      "savings_pct": 35.9225
+    },
+    {
+      "target": 0.9,
+      "rule": "ocost",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.883905,
+      "savings_pct": 51.8014
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.104478,
+      "savings_pct": 89.7855
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.385417,
+      "savings_pct": 69.3644
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.283708,
+      "savings_pct": 69.102
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.349206,
+      "savings_pct": 78.9564
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.04,
+      "savings_pct": 94.9765
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.108179,
+      "savings_pct": 81.8073
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.110482,
+      "savings_pct": 87.7249
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "glm-5-high",
+      "recall": 0.0604396,
+      "savings_pct": 93.4674
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.21978,
+      "savings_pct": 84.4025
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.654804,
+      "savings_pct": 56.5289
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.172316,
+      "savings_pct": 86.8654
+    },
+    {
+      "target": 0.9,
+      "rule": "rule_based",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.0712401,
+      "savings_pct": 94.1074
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.928358,
+      "savings_pct": 15.8365
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.966146,
+      "savings_pct": 12.6479
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.969101,
+      "savings_pct": 5.80175
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.981481,
+      "savings_pct": 14.6313
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.882857,
+      "savings_pct": 13.2796
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.963061,
+      "savings_pct": 2.33381
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.937677,
+      "savings_pct": 9.55769
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "glm-5-high",
+      "recall": 0.961538,
+      "savings_pct": 8.08027
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.945055,
+      "savings_pct": 15.279
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.996441,
+      "savings_pct": 4.60224
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.980226,
+      "savings_pct": 7.55179
+    },
+    {
+      "target": 0.95,
+      "rule": "a",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.955145,
+      "savings_pct": 15.1468
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.916418,
+      "savings_pct": 16.8144
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.963542,
+      "savings_pct": 12.91
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.980337,
+      "savings_pct": 4.35951
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.968254,
+      "savings_pct": 16.0742
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.888571,
+      "savings_pct": 13.06
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.970976,
+      "savings_pct": 2.88455
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.937677,
+      "savings_pct": 9.52156
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "glm-5-high",
+      "recall": 0.964286,
+      "savings_pct": 6.92632
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.961538,
+      "savings_pct": 11.2625
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "gpt-5-mini",
+      "recall": 1.0,
+      "savings_pct": 1.16601
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.974576,
+      "savings_pct": 9.85609
+    },
+    {
+      "target": 0.95,
+      "rule": "b",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.949868,
+      "savings_pct": 15.9983
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.901493,
+      "savings_pct": 17.2099
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.994792,
+      "savings_pct": 2.35836
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.985955,
+      "savings_pct": 4.00336
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.994709,
+      "savings_pct": 2.37474
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.728571,
+      "savings_pct": 25.2181
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.870712,
+      "savings_pct": 11.3442
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.88102,
+      "savings_pct": 15.8542
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "glm-5-high",
+      "recall": 0.884615,
+      "savings_pct": 21.3182
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.994505,
+      "savings_pct": 3.92247
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "gpt-5-mini",
+      "recall": 1.0,
+      "savings_pct": 0.0
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.974576,
+      "savings_pct": 10.7366
+    },
+    {
+      "target": 0.95,
+      "rule": "budget_token",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.918206,
+      "savings_pct": 21.1412
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.907463,
+      "savings_pct": 21.9203
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.992188,
+      "savings_pct": 6.44665
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.97191,
+      "savings_pct": 7.66263
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.981481,
+      "savings_pct": 9.85125
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.774286,
+      "savings_pct": 34.8959
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.897098,
+      "savings_pct": 14.6521
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.934844,
+      "savings_pct": 9.47625
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "glm-5-high",
+      "recall": 0.928571,
+      "savings_pct": 22.4885
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.947802,
+      "savings_pct": 20.6164
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.932384,
+      "savings_pct": 26.4325
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.983051,
+      "savings_pct": 10.5972
+    },
+    {
+      "target": 0.95,
+      "rule": "c",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.978892,
+      "savings_pct": 10.0836
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.937313,
+      "savings_pct": 14.4272
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 1.0,
+      "savings_pct": 1.33264
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.985955,
+      "savings_pct": 4.21173
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.981481,
+      "savings_pct": 6.06184
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.865714,
+      "savings_pct": 25.1459
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.875989,
+      "savings_pct": 16.5213
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.923513,
+      "savings_pct": 9.03302
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "glm-5-high",
+      "recall": 0.93956,
+      "savings_pct": 18.6056
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.953297,
+      "savings_pct": 13.1044
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.950178,
+      "savings_pct": 20.1957
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.983051,
+      "savings_pct": 6.74962
+    },
+    {
+      "target": 0.95,
+      "rule": "cost_only",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.984169,
+      "savings_pct": 5.70379
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.892537,
+      "savings_pct": 22.3799
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.992188,
+      "savings_pct": 6.22674
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.977528,
+      "savings_pct": 7.05949
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.981481,
+      "savings_pct": 9.76484
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.791429,
+      "savings_pct": 34.0078
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.902375,
+      "savings_pct": 13.5829
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.943343,
+      "savings_pct": 8.91578
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "glm-5-high",
+      "recall": 0.931319,
+      "savings_pct": 22.7863
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.950549,
+      "savings_pct": 21.0679
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.946619,
+      "savings_pct": 21.565
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.980226,
+      "savings_pct": 9.51681
+    },
+    {
+      "target": 0.95,
+      "rule": "d",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.978892,
+      "savings_pct": 10.7111
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.874627,
+      "savings_pct": 45.827
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.981771,
+      "savings_pct": 19.5656
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.983146,
+      "savings_pct": 13.687
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.984127,
+      "savings_pct": 23.2146
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.702857,
+      "savings_pct": 62.6519
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.923483,
+      "savings_pct": 25.019
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.892351,
+      "savings_pct": 39.7758
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "glm-5-high",
+      "recall": 0.881868,
+      "savings_pct": 49.1547
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.980769,
+      "savings_pct": 19.2722
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "gpt-5-mini",
+      "recall": 1.0,
+      "savings_pct": 0.0
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.971751,
+      "savings_pct": 27.0861
+    },
+    {
+      "target": 0.95,
+      "rule": "ocost",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.918206,
+      "savings_pct": 45.1839
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "claude-4-5-haiku-high",
+      "recall": 0.104478,
+      "savings_pct": 89.7855
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "claude-4-5-opus-high",
+      "recall": 0.385417,
+      "savings_pct": 69.3644
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "claude-4-5-sonnet-high",
+      "recall": 0.283708,
+      "savings_pct": 69.102
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "claude-4-6-opus",
+      "recall": 0.349206,
+      "savings_pct": 78.9564
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "deepseek-3-2-high",
+      "recall": 0.04,
+      "savings_pct": 94.9765
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "gemini-3-flash-high",
+      "recall": 0.108179,
+      "savings_pct": 81.8073
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "gemini-3-pro-high",
+      "recall": 0.110482,
+      "savings_pct": 87.7249
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "glm-5-high",
+      "recall": 0.0604396,
+      "savings_pct": 93.4674
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "gpt-5-2-high",
+      "recall": 0.21978,
+      "savings_pct": 84.4025
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "gpt-5-mini",
+      "recall": 0.654804,
+      "savings_pct": 56.5289
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "kimi-k2-5-high",
+      "recall": 0.172316,
+      "savings_pct": 86.8654
+    },
+    {
+      "target": 0.95,
+      "rule": "rule_based",
+      "agent_id": "minimax-2-5-high",
+      "recall": 0.0712401,
+      "savings_pct": 94.1074
+    }
+  ]
+}

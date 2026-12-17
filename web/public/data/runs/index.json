@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "generated_at": "2026-12-17T04:02:58+00:00",
+    "source": [
+      "results/x1_main/2026-11-24_x1/outcomes.parquet"
+    ],
+    "scheme": "P2"
+  },
+  "runs": [
+    {
+      "id": "gpt-5-mini__django__django-13158",
+      "case": "only_value_rule_stops",
+      "tag": "ONLY THE VALUE RULE STOPS",
+      "agent_id": "gpt-5-mini",
+      "instance_id": "django__django-13158",
+      "T": 29,
+      "file": "runs/gpt-5-mini__django__django-13158.json"
+    },
+    {
+      "id": "glm-5-high__django__django-16256",
+      "case": "only_threshold_stops",
+      "tag": "ONLY THE THRESHOLD STOPS",
+      "agent_id": "glm-5-high",
+      "instance_id": "django__django-16256",
+      "T": 110,
+      "file": "runs/glm-5-high__django__django-16256.json"
+    },
+    {
+      "id": "deepseek-3-2-high__django__django-13028",
+      "case": "good_run_cut",
+      "tag": "A GOOD RUN CUT TOO EARLY",
+      "agent_id": "deepseek-3-2-high",
+      "instance_id": "django__django-13028",
+      "T": 63,
+      "file": "runs/deepseek-3-2-high__django__django-13028.json"
+    }
+  ]
+}

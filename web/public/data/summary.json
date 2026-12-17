@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "generated_at": "2026-12-17T04:02:58+00:00",
+    "source": [
+      "data/processed/runs.parquet",
+      "results/x1_main/2026-11-24_x1/metrics.csv",
+      "results/paper/table1b_gains.csv",
+      "results/paper/table4a_stopped_groups.csv"
+    ],
+    "scheme": "P2"
+  },
+  "dataset": {
+    "agents": 12,
+    "runs": 6000,
+    "steps": 305972,
+    "resolved_pct": 71.3071,
+    "runs_evaluated_p2": 5983
+  },
+  "headline": {
+    "d_minus_b_matched_090": {
+      "value_pp": 4.6,
+      "ci": [
+        2.5,
+        6.7
+      ]
+    },
+    "d_minus_b_matched_095": {
+      "value_pp": 3.1,
+      "ci": [
+        1.1,
+        5.0
+      ]
+    },
+    "d_minus_b_area": {
+      "value_pp": 4.1,
+      "ci": [
+        2.5,
+        5.8
+      ]
+    },
+    "d_minus_cost_only_matched_090": {
+      "value_pp": 1.5,
+      "ci": [
+        0.4,
+        2.3
+      ]
+    },
+    "oracle_minus_d_matched_090": {
+      "value_pp": 20.5,
+      "ci": [
+        18.2,
+        23.3
+      ]
+    }
+  },
+  "stopped": {
+    "median_stop_frac_d": 0.34,
+    "no_edit_frac_d": 0.55,
+    "median_stop_frac_b": 0.65,
+    "no_edit_frac_b": 0.19
+  },
+  "limits": [
+    "About half of the stopped runs would have succeeded.",
+    "On a costly agent (DeepSeek V3.2) recall falls to 0.640 at a 0.90 target.",
+    "CARAMeL stops expensive runs early. It does not detect deviant behaviour.",
+    "One benchmark and one scaffold."
+  ]
+}
