@@ -225,3 +225,14 @@ __marimo__/
 # AGENTS
 .agents/
 CLAUDE.md
+
+# CARAMeL-demo
+.venv/
+node_modules/
+web/dist/
+*.parquet
+*.lgb.txt
+backend/runs/
+
+# Keep the web source folder that the Python "lib/" rule above would ignore
+!web/src/lib/

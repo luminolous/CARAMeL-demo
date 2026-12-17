@@ -1,0 +1,23 @@
+[project]
+name = "caramel-demo"
+version = "0.1.0"
+description = "Data export scripts and live-mode backend for the CARAMeL web demo"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    # Same major/minor as CARAMeL-main, which trained the models.
+    "lightgbm==4.7.*",
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "pyarrow>=26.0",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
