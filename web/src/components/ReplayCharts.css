@@ -1,0 +1,248 @@
+.replay-charts {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.step-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.step-chart-head h3 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.step-chart-head h3 span {
+  color: var(--caption);
+  font-weight: 600;
+}
+
+.step-chart-head p {
+  margin-left: auto;
+  color: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-chart-head p b {
+  color: var(--ink);
+}
+
+.step-chart-head p.step-chart-hovered {
+  color: var(--ink);
+}
+
+.chart-title-success {
+  color: var(--success-dark);
+}
+
+.chart-title-cost {
+  color: var(--cost-dark);
+}
+
+.chart-title-ratio {
+  color: var(--stop-mid);
+}
+
+.step-chart-body {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+
+.step-chart-axis {
+  position: relative;
+  color: var(--caption);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-chart-axis span {
+  position: absolute;
+  right: 8px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.step-chart-plot {
+  position: relative;
+  height: 132px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.step-chart-success {
+  background: var(--success-soft);
+}
+
+.step-chart-cost {
+  background: var(--cost-soft);
+}
+
+.step-chart-ratio {
+  background: var(--stop-soft);
+}
+
+.step-chart-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The SVG is stretched, so strokes must not scale with it. */
+.step-chart-plot line,
+.step-chart-plot polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.step-chart-grid {
+  stroke: #94a3b8;
+  stroke-opacity: 0.25;
+  stroke-width: 1;
+}
+
+.step-chart-band {
+  fill: var(--caramel-200);
+  fill-opacity: 0.6;
+}
+
+.step-chart-threshold {
+  stroke: var(--ink-2);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.5;
+}
+
+.step-chart-success .step-chart-threshold {
+  stroke: var(--success-dark);
+}
+
+.step-chart-ratio .step-chart-threshold {
+  stroke: var(--stop-mid);
+}
+
+.step-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.step-line-success {
+  stroke: var(--success);
+}
+
+.step-line-cost {
+  stroke: var(--cost);
+}
+
+.step-line-ratio {
+  stroke: var(--stop);
+}
+
+.step-line-rest {
+  stroke-opacity: 0.25;
+  stroke-width: 2.5;
+}
+
+.step-line-actual {
+  stroke: var(--caption);
+  stroke-dasharray: 7 6;
+  stroke-width: 2;
+}
+
+.step-chart-cursor {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.step-chart-hover {
+  stroke: var(--caption);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+
+.step-chart-stop {
+  stroke-width: 4;
+}
+
+.step-chart-stop-d {
+  stroke: var(--stop);
+}
+
+.step-chart-stop-b {
+  stroke: var(--success-dark);
+}
+
+.step-chart-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.step-chart-threshold-label {
+  position: absolute;
+  right: 6px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: none;
+  transform: translateY(4px);
+}
+
+.step-chart-stop-label {
+  position: absolute;
+  top: 6px;
+  margin-inline: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.step-chart-stop-label[data-side='left'] {
+  transform: translateX(calc(-100% - 16px));
+}
+
+.step-chart-stop-label-d {
+  background: var(--stop-mid);
+}
+
+.step-chart-stop-label-b {
+  background: var(--success-dark);
+}
+
+.step-chart-x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -12px;
+  padding-left: 34px;
+  color: var(--caption);
+  font-size: 12px;
+}
+
+.replay-charts-note {
+  margin-top: -8px;
+  color: var(--caption);
+  font-size: 13px;
+}

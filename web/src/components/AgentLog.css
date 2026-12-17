@@ -1,0 +1,147 @@
+.agent-log {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  color: var(--line);
+}
+
+.agent-log-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agent-log h2 {
+  color: var(--warning);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.agent-log-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 800;
+  list-style: none;
+}
+
+.agent-log ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-log-entry {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-left: 4px solid #475569;
+  border-radius: var(--radius-chip);
+  background: #0f172a;
+}
+
+.agent-log-entry-warning {
+  border-left-color: var(--warning);
+}
+
+.agent-log-entry-limit {
+  border-left-color: var(--limit-soft);
+}
+
+.agent-log-entry-monitor {
+  border-left-color: var(--stop);
+}
+
+.agent-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.agent-log-meta h3 {
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.agent-log-meta p {
+  color: #94a3b8;
+  font-family: var(--font-mono);
+}
+
+.agent-log-thought {
+  margin-top: 8px;
+  color: #cbd5e1;
+  font-size: 13.5px;
+}
+
+.agent-log-thought b {
+  color: #a5b4fc;
+}
+
+.agent-log-command,
+.agent-log-output {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.agent-log-command {
+  color: #fde68a;
+}
+
+.agent-log-output {
+  color: #94a3b8;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+.agent-log-event {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.agent-log-warning,
+.agent-log-state-watch {
+  color: var(--warning);
+}
+
+.agent-log-limit {
+  color: var(--limit-soft);
+}
+
+.agent-log-monitor,
+.agent-log-state-stop,
+.agent-log-state-stopped {
+  color: var(--stop-line);
+}
+
+.agent-log-state-continue {
+  color: #6ee7b7;
+}
+
+.agent-log-caption {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .agent-log {
+    padding: 16px 12px;
+  }
+}
