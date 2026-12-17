@@ -3,6 +3,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App.tsx'
 
+const HOME_TITLE = 'Stop an agent run before it burns your tokens.'
+
 function renderAt(path: string) {
   render(
     <MemoryRouter initialEntries={[path]}>
@@ -21,11 +23,11 @@ afterEach(() => {
 })
 
 test.each([
-  ['/', 'CARAMeL'],
+  ['/', HOME_TITLE],
   ['/how-it-works', 'How it works'],
   ['/replay', 'Run Replay'],
   ['/explorer', 'Trade-off Explorer'],
-  ['/no-such-page', 'CARAMeL'],
+  ['/no-such-page', HOME_TITLE],
 ])('route %s shows "%s"', async (path, title) => {
   renderAt(path)
   expect(await screen.findByRole('heading', { level: 1, name: title })).toBeTruthy()
@@ -33,7 +35,7 @@ test.each([
 
 test('without a backend there is no Live link and /live goes to the home page', async () => {
   renderAt('/live')
-  expect(await screen.findByRole('heading', { level: 1, name: 'CARAMeL' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: HOME_TITLE })).toBeTruthy()
   expect(screen.queryByRole('link', { name: /live/i })).toBeNull()
 })
 
