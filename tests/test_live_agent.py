@@ -9,7 +9,7 @@ pytest.importorskip("minisweagent")
 
 from minisweagent.exceptions import FormatError, Submitted  # noqa: E402
 
-from backend.agent_runner import MonitoredAgent, RunCancelled, _exit_message, agent_config  # noqa: E402
+from backend.agent_runner import MonitoredAgent, PacedModel, RunCancelled, _exit_message, agent_config  # noqa: E402
 from backend.config import AUDIT_DIR  # noqa: E402
 from backend.monitor import Monitor  # noqa: E402
 from backend.rate_limit import RateLimiter  # noqa: E402
@@ -145,3 +145,20 @@ def test_the_agent_uses_the_recorded_config(messages):
     for part in ("agent", "model", "environment"):
         for name, value in live[part].items():
             assert value == recorded[part][name], f"{part}.{name}"
+
+
+def test_a_reply_updates_the_quota_and_has_a_cost(tmp_path, monkeypatch):
+    import litellm
+
+    call = {"id": "1", "type": "function", "function": {"name": "bash", "arguments": '{"command": "ls"}'}}
+    reply = litellm.ModelResponse(
+        choices=[{"message": {"role": "assistant", "content": "Look around.", "tool_calls": [call]}}],
+        usage={"prompt_tokens": 1000, "completion_tokens": 100, "total_tokens": 1100},
+    )
+    monkeypatch.setattr(litellm, "completion", lambda **kwargs: reply)
+    limiter = RateLimiter(tmp_path / "quota.json")
+    model = PacedModel(**agent_config("gemini/gemini-3.5-flash-lite")["model"], limiter=limiter, check=lambda: None)
+    message = model.query([{"role": "user", "content": "task"}])
+    assert message["extra"]["cost"] > 0
+    assert message["extra"]["actions"][0]["command"] == "ls"
+    assert limiter.usage()["tokens_per_minute"]["used"] == 1000

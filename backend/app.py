@@ -9,8 +9,10 @@ import asyncio
 import json
 import logging
 import os
+import signal
 import threading
 import uuid
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Literal
@@ -50,6 +52,7 @@ class LiveRuns:
         self.monitor = Monitor()
         self.limiter = RateLimiter(RUNS_DIR / ".cache" / "quota.json")
         self.recorders: dict[str, RunRecorder] = {}
+        self.closing = False
         self._cancel = threading.Event()
         self._active_id: str | None = None
         self._thread: threading.Thread | None = None
@@ -106,20 +109,41 @@ class LiveRuns:
             raise HTTPException(409, "This run is not active.")
         self._cancel.set()
 
+    def begin_close(self) -> None:
+        """Tell the active run and the open event streams to end."""
+        self.closing = True
+        self._cancel.set()
+
     def close(self) -> None:
         """Stop the active run and remove its container."""
-        self._cancel.set()
+        self.begin_close()
         if self._thread is not None:
             self._thread.join(timeout=5)
         remove_containers()
 
 
+def _call_before(number: int, action: Callable[[], None]) -> None:
+    """Run `action` before the current handler of a signal."""
+    previous = signal.getsignal(number)
+
+    def handler(received, frame) -> None:
+        action()
+        if callable(previous):
+            previous(received, frame)
+
+    signal.signal(number, handler)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     remove_containers()  # Left over from a backend that was killed.
-    app.state.runs = LiveRuns()
+    runs = app.state.runs = LiveRuns()
+    if threading.current_thread() is threading.main_thread():
+        # uvicorn waits for open event streams before it ends the lifespan, so they must learn about Ctrl+C directly.
+        for number in (signal.SIGINT, signal.SIGTERM):
+            _call_before(number, runs.begin_close)
     yield
-    app.state.runs.close()
+    runs.close()
 
 
 app = FastAPI(title="CARAMeL live mode", lifespan=lifespan)
@@ -161,7 +185,8 @@ def cancel_run(run_id: str, request: Request) -> dict:
 @app.get("/api/runs/{run_id}/events")
 async def run_events(run_id: str, request: Request) -> StreamingResponse:
     """All events of the run from the start, then the new ones. A reconnecting browser continues where it was."""
-    recorder: RunRecorder | None = request.app.state.runs.recorders.get(run_id)
+    runs: LiveRuns = request.app.state.runs
+    recorder = runs.recorders.get(run_id)
     if recorder is None:
         raise HTTPException(404, "Unknown run.")
     last_id = request.headers.get("last-event-id", "")
@@ -176,6 +201,8 @@ async def run_events(run_id: str, request: Request) -> StreamingResponse:
                 sent, idle = sent + 1, 0.0
             if closed:
                 yield "event: end\ndata: {}\n\n"
+                return
+            if runs.closing:
                 return
             await asyncio.sleep(POLL_SECONDS)
             idle += POLL_SECONDS

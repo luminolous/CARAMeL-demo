@@ -11,6 +11,7 @@ from typing import Literal
 
 os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
 
+import litellm.cost_calculator  # noqa: E402, F401  (mini-SWE-agent uses it, but litellm does not load it itself)
 from minisweagent.agents.default import DefaultAgent  # noqa: E402
 from minisweagent.config import builtin_config_dir, get_config_from_spec  # noqa: E402
 from minisweagent.environments.docker import DockerEnvironment  # noqa: E402
