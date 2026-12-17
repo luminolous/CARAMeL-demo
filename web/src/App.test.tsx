@@ -24,7 +24,7 @@ afterEach(() => {
 
 test.each([
   ['/', HOME_TITLE],
-  ['/how-it-works', 'How it works'],
+  ['/how-it-works', 'How CARAMeL works'],
   ['/replay', 'Run Replay'],
   ['/explorer', 'Trade-off Explorer'],
   ['/no-such-page', HOME_TITLE],

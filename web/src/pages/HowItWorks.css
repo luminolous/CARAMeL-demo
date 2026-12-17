@@ -1,0 +1,301 @@
+.how-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 4px;
+  border-radius: 26px;
+  background: #f1f5f9;
+}
+
+.how-tabs button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.how-tabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.how-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.how-arrow {
+  flex: none;
+  color: #94a3b8;
+}
+
+.how-stage-button {
+  display: flex;
+  flex: 1 1 150px;
+  gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.how-stage-button:hover {
+  border-color: var(--tone-dark);
+}
+
+.how-stage-button[aria-current] {
+  border-color: var(--tone-dark);
+  background: var(--tone-soft);
+}
+
+.how-stage-number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.how-stage-button[aria-current] .how-stage-number {
+  background: var(--tone-dark);
+  color: #ffffff;
+}
+
+.how-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 22px;
+  padding: 28px;
+  border-radius: 28px;
+}
+
+.how-text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.how-text h2 {
+  margin-top: 6px;
+  font-size: clamp(26px, 2.8vw, 34px);
+}
+
+.how-what {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.how-io {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.how-io > div {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.how-io > .how-out {
+  background: var(--tone-soft);
+}
+
+.how-io dt {
+  color: var(--caption);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.how-io .how-out dt {
+  color: var(--tone-dark);
+}
+
+.how-io dd {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.how-note {
+  margin-top: 16px;
+  color: var(--caption);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.how-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.how-buttons .button {
+  padding-inline: 20px;
+  font-size: 15px;
+}
+
+/* The minimum height keeps the page steady while stepping through the stages on a wide screen. */
+.how-example {
+  flex: 1 1 420px;
+  min-width: 0;
+  min-height: 400px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--line);
+}
+
+.how-example h3 {
+  margin-bottom: 12px;
+  color: var(--warning);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.how-example dl {
+  margin: 0;
+}
+
+.how-example dl > div {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid var(--ink-2);
+  font-size: 14.5px;
+}
+
+.how-example dt {
+  color: #cbd5e1;
+}
+
+.how-example dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.how-value-plain {
+  color: #ffffff;
+}
+
+.how-value-command {
+  color: #fde68a;
+}
+
+.how-value-features {
+  color: #6ee7b7;
+}
+
+.how-value-cost {
+  color: #c4b5fd;
+}
+
+.how-value-success {
+  color: #93c5fd;
+}
+
+.how-value-stop {
+  color: #fdba74;
+}
+
+.how-formula {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.how-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.how-principle {
+  padding: 18px 20px;
+  border-radius: 20px;
+}
+
+.how-principle h3 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.how-principle p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.how-principle-continue {
+  background: var(--continue-soft);
+  color: var(--continue-dark);
+}
+
+.how-principle-cost {
+  background: var(--cost-soft);
+  color: var(--cost-dark);
+}
+
+.how-principle-stop {
+  background: var(--stop-soft);
+  color: var(--stop-dark);
+}
+
+@media (max-width: 640px) {
+  .how-card {
+    padding: 20px 16px;
+  }
+
+  .how-arrow {
+    display: none;
+  }
+
+  .how-stage-button {
+    flex-basis: 40%;
+  }
+
+  .how-example {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+}

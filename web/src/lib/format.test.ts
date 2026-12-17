@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { formatCount, formatFraction, formatInterval, formatMtok, formatPct, formatPp, formatRecall } from './format.ts'
+import { formatCount, formatFraction, formatInterval, formatMtok, formatPct, formatPp, formatRecall, formatTokens } from './format.ts'
 
 test('percentage points', () => {
   expect(formatPp(4.6)).toBe('+4.6 pp')
@@ -12,6 +12,8 @@ test('percentages, recall and tokens', () => {
   expect(formatFraction(0.34)).toBe('34%')
   expect(formatRecall(0.880524)).toBe('0.881')
   expect(formatMtok(2.96283)).toBe('2.96 Mtok')
+  expect(formatTokens(16840)).toBe('16.8K')
+  expect(formatTokens(32)).toBe('32')
   expect(formatCount(305972)).toBe('305,972')
 })
 

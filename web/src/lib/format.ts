@@ -39,3 +39,8 @@ export function formatInterval([low, high]: Interval, digits = 1): string {
 export function formatCount(value: number): string {
   return value.toLocaleString('en-US')
 }
+
+/** Token count: 16840 becomes "16.8K", and counts below 1,000 stay whole. */
+export function formatTokens(tokens: number): string {
+  return tokens < 1000 ? String(tokens) : `${(tokens / 1000).toFixed(1)}K`
+}
