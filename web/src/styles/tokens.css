@@ -1,0 +1,67 @@
+:root {
+  /* Surfaces and text */
+  --bg: #fffbf5;
+  --surface: #ffffff;
+  --ink: #1e293b;
+  --ink-2: #334155;
+  --muted: #475569;
+  --caption: #64748b;
+  --line: #e2e8f0;
+
+  /* Caramel (brand) */
+  --caramel-50: #fef3c7;
+  --caramel-200: #fde68a;
+  --caramel-300: #fcd34d;
+  --caramel-400: #fbbf24;
+  --caramel-500: #f59e0b;
+  --caramel-600: #d97706;
+  --caramel-700: #b45309;
+  --caramel-800: #92400e;
+  --caramel-900: #78350f;
+
+  /* Meaning: purple = remaining cost, blue = success, orange = stop, green = continue */
+  --cost: #7c3aed;
+  --cost-dark: #6d28d9;
+  --cost-shadow: #8b5cf6;
+  --cost-soft: #f5f3ff;
+  --cost-soft-2: #ede9fe;
+  --success: #2563eb;
+  --success-dark: #1d4ed8;
+  --success-soft: #eff6ff;
+  --success-soft-2: #dbeafe;
+  --stop: #ea580c;
+  --stop-mid: #c2410c;
+  --stop-dark: #9a3412;
+  --stop-soft: #fff7ed;
+  --stop-soft-2: #ffedd5;
+  --stop-line: #fdba74;
+  --continue: #10b981;
+  --continue-dark: #065f46;
+  --continue-soft: #ecfdf5;
+  --features: #0f766e;
+  --features-soft: #ccfbf1;
+  --warning: #fcd34d;
+  --limit: #dc2626;
+  --limit-soft: #f87171;
+  --oracle: #059669;
+
+  /* Type */
+  --font-heading: Fredoka, system-ui, sans-serif;
+  --font-body: Nunito, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --h1: clamp(40px, 5.2vw, 60px);
+  --h2: clamp(26px, 3.2vw, 38px);
+
+  /* Shape and layout */
+  --radius-card: 24px;
+  --radius-chip: 12px;
+  --radius-pill: 999px;
+  --page-width: 1280px;
+  --page-pad: 32px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-pad: 16px;
+  }
+}
