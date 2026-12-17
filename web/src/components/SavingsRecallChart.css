@@ -1,0 +1,138 @@
+/* Rule colours. Cost-only is a darker purple than in the mockup, so colour-blind readers can tell it from (b). */
+.rule-d {
+  --rule: var(--stop);
+}
+
+.rule-b {
+  --rule: var(--success);
+}
+
+.rule-cost_only {
+  --rule: #a21caf;
+}
+
+.rule-budget_token {
+  --rule: var(--caption);
+}
+
+.rule-ocost {
+  --rule: var(--oracle);
+}
+
+.savings-chart {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  margin-top: 16px;
+  color: var(--caption);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.savings-chart-y-title,
+.savings-chart-x-title {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.savings-chart-y-title {
+  margin-bottom: 6px;
+}
+
+.savings-chart-x-title {
+  text-align: center;
+}
+
+.savings-chart-y {
+  position: relative;
+}
+
+.savings-chart-y span {
+  position: absolute;
+  right: 8px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.savings-chart-plot {
+  position: relative;
+  height: 340px;
+  background: var(--bg);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.savings-chart-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The SVG is stretched, so strokes must not scale with it. */
+.savings-chart-plot line,
+.savings-chart-plot polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.savings-chart-grid {
+  stroke: #94a3b8;
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+}
+
+.savings-chart-cursor {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.savings-line {
+  stroke: var(--rule);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.savings-line-d,
+.savings-line-b {
+  stroke-width: 3.5;
+}
+
+.savings-line-ocost {
+  stroke-dasharray: 8 6;
+}
+
+.savings-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--rule);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.savings-chart-x {
+  position: relative;
+  grid-column: 2;
+  height: 24px;
+}
+
+.savings-chart-x span {
+  position: absolute;
+  top: 6px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.savings-chart-x span:last-child {
+  transform: translateX(-100%);
+}
+
+@media (max-width: 640px) {
+  .savings-chart-plot {
+    height: 270px;
+  }
+}

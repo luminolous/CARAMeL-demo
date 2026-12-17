@@ -1,0 +1,166 @@
+.explorer-message {
+  margin-top: 24px;
+}
+
+.explorer-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  margin-top: 22px;
+}
+
+.explorer-chart {
+  flex: 999 1 640px;
+  padding: 22px;
+  box-shadow: 0 6px 0 var(--caramel-300);
+}
+
+.explorer-side {
+  display: grid;
+  flex: 1 1 340px;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Rule chips, also the legend */
+.explorer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.explorer-chips button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.explorer-chips button[aria-pressed='false'] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--caption);
+  text-decoration: line-through;
+}
+
+.explorer-chips span,
+.explorer-readout dt span {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--rule);
+  vertical-align: -1px;
+}
+
+.explorer-chips button[aria-pressed='false'] span {
+  opacity: 0.3;
+}
+
+.explorer-slider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.explorer-slider label {
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer-slider input {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--caramel-600);
+}
+
+.explorer-caption {
+  margin-top: 8px;
+  color: var(--caption);
+  font-size: 13px;
+}
+
+/* Readout */
+.explorer-readout {
+  padding: 20px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.explorer-readout h2 {
+  color: var(--caption);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.explorer-readout dl {
+  margin: 4px 0 0;
+}
+
+.explorer-readout dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.explorer-readout dt {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.explorer-readout dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer-gap {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--caramel-50);
+  color: var(--caramel-800);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.explorer-gap b {
+  display: block;
+  color: var(--caramel-700);
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.explorer-why {
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  background: var(--cost-soft-2);
+  color: #4c1d95;
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .explorer-chart {
+    padding: 16px 12px;
+  }
+}

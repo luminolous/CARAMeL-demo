@@ -5,6 +5,7 @@ import { Card } from '../components/Card.tsx'
 import { MonitorInspector } from '../components/MonitorInspector.tsx'
 import { ReplayCharts } from '../components/ReplayCharts.tsx'
 import { SectionTitle } from '../components/SectionTitle.tsx'
+import { Segmented } from '../components/Segmented.tsx'
 import { Tag } from '../components/Tag.tsx'
 import type { Tone } from '../components/tone.ts'
 import { useRun, useRunIndex } from '../lib/data.ts'
@@ -22,7 +23,7 @@ const CASE_TONE: Record<RunCase, Tone> = {
   both_stop: 'caramel',
 }
 
-const SPEEDS: Speed[] = [0.5, 1, 2]
+const SPEEDS = ([0.5, 1, 2] as const).map((value) => ({ value, label: `${value}×` }))
 
 export function Replay() {
   const index = useRunIndex()
@@ -247,13 +248,7 @@ function Controls({ player, T, settings }: { player: ReplayPlayer; T: number; se
         />
       </div>
       <div className="replay-controls-row">
-        <div className="replay-speeds" role="group" aria-label="Playback speed">
-          {SPEEDS.map((value) => (
-            <button key={value} type="button" aria-pressed={value === speed} onClick={() => setSpeed(value)}>
-              {value}×
-            </button>
-          ))}
-        </div>
+        <Segmented label="Playback speed" options={SPEEDS} value={speed} onChange={setSpeed} />
         <label className="replay-pause">
           <input type="checkbox" checked={pauseAtStop} onChange={(event) => setPauseAtStop(event.target.checked)} />
           Pause when a rule stops the run

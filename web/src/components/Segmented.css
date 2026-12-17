@@ -1,0 +1,25 @@
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: 25px;
+  background: #f1f5f9;
+}
+
+.segmented button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #ffffff;
+}
