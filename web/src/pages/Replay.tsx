@@ -4,13 +4,13 @@ import { Button } from '../components/Button.tsx'
 import { Card } from '../components/Card.tsx'
 import { MonitorInspector } from '../components/MonitorInspector.tsx'
 import { ReplayCharts } from '../components/ReplayCharts.tsx'
+import { StatusBar, StopBanner } from '../components/RunStatus.tsx'
 import { SectionTitle } from '../components/SectionTitle.tsx'
 import { Segmented } from '../components/Segmented.tsx'
 import { Tag } from '../components/Tag.tsx'
 import type { Tone } from '../components/tone.ts'
 import { useRun, useRunIndex } from '../lib/data.ts'
-import { formatMtok } from '../lib/format.ts'
-import { hasStopped, monitorState, outcomeText, valueRuleText, type MonitorState } from '../lib/replay.ts'
+import { outcomeText } from '../lib/replay.ts'
 import type { RunCase, RunData, RunIndexEntry } from '../lib/types.ts'
 import { FIRST_STEP, useReplayPlayer, type ReplayPlayer, type Speed } from '../lib/useReplayPlayer.ts'
 import './Replay.css'
@@ -22,6 +22,8 @@ const CASE_TONE: Record<RunCase, Tone> = {
   neither_stops: 'neutral',
   both_stop: 'caramel',
 }
+
+const REPLAY_NOTE = 'Replay continues to show the rest'
 
 const SPEEDS = ([0.5, 1, 2] as const).map((value) => ({ value, label: `${value}×` }))
 
@@ -105,11 +107,11 @@ function RunPlayer({ data, settings }: { data: RunData; settings: PlayerSettings
 
   return (
     <>
-      <StatusBar data={data} k={k} />
+      <StatusBar data={data} k={k} stepLimit={run.T} />
       {/* A live region must exist before its content changes. */}
       <div role="status">
-        <StopBanner rule="d" data={data} k={k} />
-        <StopBanner rule="b" data={data} k={k} />
+        <StopBanner rule="d" data={data} k={k} note={REPLAY_NOTE} />
+        <StopBanner rule="b" data={data} k={k} note={REPLAY_NOTE} />
       </div>
       <div className="replay-main">
         <Card className="replay-panel">
@@ -123,85 +125,6 @@ function RunPlayer({ data, settings }: { data: RunData; settings: PlayerSettings
       </div>
       <AgentLog data={data} k={k} />
     </>
-  )
-}
-
-const PILL: Record<MonitorState, { text: string; look: 'continue' | 'watch' | 'stop' | 'ended' }> = {
-  not_started: { text: 'Starts at step 3', look: 'ended' },
-  continue: { text: 'Continue', look: 'continue' },
-  watch: { text: 'Near threshold', look: 'watch' },
-  stop: { text: 'Stop', look: 'stop' },
-  stopped: { text: 'Stop', look: 'stop' },
-  ended: { text: 'Run ended', look: 'ended' },
-}
-
-function StatusBar({ data: { run, steps }, k }: { data: RunData; k: number }) {
-  const step = steps[k - 1]
-  const pill = PILL[monitorState(step, run)]
-  const overBudget = step.used_mtok > run.budget_token_mtok
-  return (
-    <div className="replay-status">
-      <div className="replay-meter">
-        <p>
-          <span>STEP</span>
-          <span>
-            {k} of {run.T}
-          </span>
-        </p>
-        <div aria-hidden="true">
-          <span style={{ width: `${(100 * k) / run.T}%` }} />
-        </div>
-      </div>
-      <div className="replay-meter replay-meter-tokens" data-over={overBudget}>
-        <p>
-          <span>TOKENS USED</span>
-          <span>
-            {step.used_mtok.toFixed(2)} / budget {formatMtok(run.budget_token_mtok)}
-            {overBudget && ' · over'}
-          </span>
-        </p>
-        <div aria-hidden="true">
-          <span style={{ width: `${Math.min(100, (100 * step.used_mtok) / run.budget_token_mtok)}%` }} />
-        </div>
-      </div>
-      <p className="replay-monitor">
-        MONITOR <span className={`replay-pill replay-pill-${pill.look}`}>{pill.text}</span>
-      </p>
-    </div>
-  )
-}
-
-/** Appears at the stop step of a rule and stays until the end of the run. */
-function StopBanner({ rule, data: { run, steps }, k }: { rule: 'd' | 'b'; data: RunData; k: number }) {
-  const stop = rule === 'd' ? run.stop_step_d : run.stop_step_b
-  if (stop === null || !hasStopped(rule, k, run)) return null
-  const step = steps[stop - 1]
-  return (
-    <div className={`replay-banner replay-banner-${rule}`}>
-      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M13 3 L27 3 L37 13 L37 27 L27 37 L13 37 L3 27 L3 13 Z" fill="#ffffff" />
-        <rect x="11" y="18" width="18" height="4" rx="2" fill="currentColor" />
-      </svg>
-      <div>
-        <h2>
-          {rule === 'd' ? 'Value rule' : 'Threshold rule (b)'} stops the run at step {stop}
-        </h2>
-        {rule === 'd' ? (
-          <p>
-            Low expected value: likely expensive, and success is not likely enough to justify the remaining tokens.{' '}
-            <span className="replay-banner-rule">p&apos; / ĉ = {valueRuleText(step, run)}</span>
-          </p>
-        ) : (
-          <p>
-            Low predicted success, whatever the cost.{' '}
-            <span className="replay-banner-rule">
-              p&apos; = {step.p_prime.toFixed(3)} &lt; {run.tau_b.toFixed(3)}
-            </span>
-          </p>
-        )}
-      </div>
-      <p className="replay-banner-note">Replay continues to show the rest</p>
-    </div>
   )
 }
 

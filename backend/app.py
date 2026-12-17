@@ -23,7 +23,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from backend.agent_runner import remove_containers, run_agent
+from backend.agent_runner import agent_config, remove_containers, run_agent
 from backend.config import FOLD, K_MIN, RUNS_DIR
 from backend.evaluate import EvaluationFailed, evaluate_patch
 from backend.monitor import FEATURE_LABELS, Monitor
@@ -84,6 +84,7 @@ class LiveRuns:
         return {
             "fold": FOLD, "k_min": K_MIN, "tau_d_per_mtok": self.monitor.tau_d * 1e6, "tau_b": self.monitor.tau_b,
             "budget_token_mtok": self.monitor.budget_tokens / 1e6, "feature_labels": FEATURE_LABELS,
+            "step_limit": agent_config(MODEL)["agent"]["step_limit"],
         }
 
     def _run(self, request: RunRequest, recorder: RunRecorder, cancel: threading.Event) -> None:

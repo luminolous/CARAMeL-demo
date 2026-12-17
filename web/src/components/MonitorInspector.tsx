@@ -1,10 +1,10 @@
 import { hasStopped, readableFeatures, valueRuleText } from '../lib/replay.ts'
 import type { StopRule } from '../lib/rules.ts'
-import type { RunData } from '../lib/types.ts'
+import type { MonitoredRun } from '../lib/types.ts'
 import './MonitorInspector.css'
 
 /** What the monitor sees, predicts and decides at step k. */
-export function MonitorInspector({ data, k }: { data: RunData; k: number }) {
+export function MonitorInspector({ data, k }: { data: MonitoredRun; k: number }) {
   const { run, steps, feature_labels } = data
   const step = steps[k - 1]
   const { behaviour, cost, c_hat } = step.contrib_share
@@ -69,7 +69,7 @@ export function MonitorInspector({ data, k }: { data: RunData; k: number }) {
   )
 }
 
-function RuleChip({ rule, data: { run }, k }: { rule: StopRule; data: RunData; k: number }) {
+function RuleChip({ rule, data: { run }, k }: { rule: StopRule; data: MonitoredRun; k: number }) {
   const stopped = hasStopped(rule, k, run)
   const name = rule === 'd' ? 'Value rule (d)' : `Threshold (b) p' < ${run.tau_b.toFixed(3)}`
   const stop = rule === 'd' ? run.stop_step_d : run.stop_step_b

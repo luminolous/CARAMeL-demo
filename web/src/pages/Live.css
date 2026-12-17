@@ -1,0 +1,253 @@
+.live-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.live-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.live-badge[data-look='ok'] {
+  background: #d1fae5;
+  color: var(--continue-dark);
+}
+
+.live-badge[data-look='down'] {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.live-badge[data-look]::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.live-intro {
+  max-width: 860px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.live-message {
+  margin-top: 24px;
+}
+
+.live-status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Columns */
+.live-main {
+  display: grid;
+  grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.live-side,
+.live-run {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.live-run .agent-log {
+  min-width: 0;
+  margin-top: 0;
+}
+
+.live-charts .replay-charts {
+  margin-top: 0;
+}
+
+.live-latest {
+  margin-top: 14px;
+}
+
+.live-empty {
+  padding: 48px 24px;
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-card);
+  background: #f8fafc;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Setup */
+.live-setup {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  box-shadow: 0 6px 0 var(--caramel-300);
+}
+
+.live-setup label {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.live-setup select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid #94a3b8;
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+}
+
+.live-setup select:disabled {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.live-setup .button {
+  margin-bottom: 8px;
+  padding: 9px 18px;
+}
+
+.live-warning {
+  padding: 10px 12px;
+  border-radius: var(--radius-chip);
+  background: var(--stop-soft);
+  color: var(--stop-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.live-monitor-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Quota */
+.live-quota {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.live-quota h2 {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.live-meter p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-meter > div {
+  height: 8px;
+  margin-top: 4px;
+  border-radius: var(--radius-pill);
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.live-meter > div span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--caramel-500);
+}
+
+.live-meter-tokens_per_minute > div span {
+  background: var(--cost-shadow);
+}
+
+.live-meter-requests_per_day > div span {
+  background: var(--continue);
+}
+
+.live-quota-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Errors */
+.live-error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 16px 20px;
+  border: 2px solid var(--limit);
+  border-radius: 20px;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 14.5px;
+}
+
+.live-error > div {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.live-error h2 {
+  font-size: 19px;
+}
+
+.live-error summary {
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.live-error pre {
+  max-height: 200px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 900px) {
+  .live-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

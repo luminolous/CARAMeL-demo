@@ -2,14 +2,14 @@ import { useState, type MouseEvent, type ReactNode } from 'react'
 import { hasStopped } from '../lib/replay.ts'
 import { costScale, RATIO_SCALE, stepToX, SUCCESS_SCALE, xToStep, type Scale } from '../lib/replayScales.ts'
 import { WATCH_FACTOR } from '../lib/rules.ts'
-import type { RunData, RunStep } from '../lib/types.ts'
+import type { MonitoredRun, MonitoredStep } from '../lib/types.ts'
 import { FIRST_STEP } from '../lib/useReplayPlayer.ts'
 import './ReplayCharts.css'
 
 type Series = {
   /** Class suffix that sets the colour. */
   name: 'success' | 'cost' | 'ratio' | 'actual'
-  value: (step: RunStep) => number
+  value: (step: MonitoredStep) => number
   /** Last step with a meaningful value. */
   lastStep: number
   /** Context lines are drawn at full length and have no marker. */
@@ -22,8 +22,10 @@ type StepChartProps = {
   title: ReactNode
   hint: string
   label: string
-  readout: (step: RunStep) => string
-  data: RunData
+  readout: (step: MonitoredStep) => string
+  data: MonitoredRun
+  /** Step at the right edge of the chart. */
+  lastStep: number
   k: number
   scale: Scale
   series: Series[]
@@ -37,8 +39,7 @@ type StepChartProps = {
 
 /** One chart of the replay. The SVG stretches to the box, so all text and dots are HTML on top of it. */
 function StepChart(props: StepChartProps) {
-  const { title, hint, label, readout, data, k, scale, series, threshold, band, marker, hover, onHover, onSeek } = props
-  const { T } = data.run
+  const { title, hint, label, readout, data, lastStep: T, k, scale, series, threshold, band, marker, hover, onHover, onSeek } = props
   const steps = data.steps.filter((s) => s.k >= FIRST_STEP)
   const shownStep = data.steps[(hover ?? k) - 1]
 
@@ -50,7 +51,7 @@ function StepChart(props: StepChartProps) {
 
   const stepAt = (event: MouseEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
-    return xToStep(((event.clientX - box.left) / box.width) * 100, T)
+    return Math.min(xToStep(((event.clientX - box.left) / box.width) * 100, T), data.steps.length)
   }
 
   return (
@@ -146,12 +147,17 @@ function StepChart(props: StepChartProps) {
   )
 }
 
-type ReplayChartsProps = { data: RunData; k: number; onSeek: (k: number) => void }
+/** A live run has no last step yet, so its axis starts with this length and then grows. */
+const LIVE_AXIS_STEPS = 20
 
-export function ReplayCharts({ data, k, onSeek }: ReplayChartsProps) {
+type ReplayChartsProps = { data: MonitoredRun; k: number; onSeek: (k: number) => void; live?: boolean }
+
+export function ReplayCharts({ data, k, onSeek, live = false }: ReplayChartsProps) {
   const [hover, setHover] = useState<number | null>(null)
   const { run } = data
-  const shared = { data, k, hover, onHover: setHover, onSeek }
+  const lastStep = live ? Math.max(LIVE_AXIS_STEPS, data.steps.length) : run.T
+  const actualKnown = data.steps.every((s) => s.remaining_true_mtok !== null)
+  const shared = { data, lastStep, k, hover, onHover: setHover, onSeek }
   const stopMarker = (rule: 'd' | 'b'): StopMarker | null => {
     const stop = rule === 'd' ? run.stop_step_d : run.stop_step_b
     return stop !== null && hasStopped(rule, k, run) ? { k: stop, rule } : null
@@ -173,13 +179,17 @@ export function ReplayCharts({ data, k, onSeek }: ReplayChartsProps) {
       <StepChart
         {...shared}
         title={<b className="chart-title-cost">Remaining-cost head ĉ (Mtok)</b>}
-        hint="dashed grey = actual remaining tokens"
+        hint={actualKnown ? 'dashed grey = actual remaining tokens' : 'the actual remaining tokens appear when the agent finishes'}
         label="Predicted and actual remaining tokens over the steps, in Mtok"
-        readout={(s) => `ĉ ${s.c_hat_mtok.toFixed(2)}, actual ${s.remaining_true_mtok.toFixed(2)}`}
+        readout={(s) =>
+          `ĉ ${s.c_hat_mtok.toFixed(2)}${s.remaining_true_mtok === null ? '' : `, actual ${s.remaining_true_mtok.toFixed(2)}`}`
+        }
         scale={costScale(data)}
         series={[
           { name: 'cost', value: (s) => s.c_hat_mtok, lastStep: run.T },
-          { name: 'actual', value: (s) => s.remaining_true_mtok, lastStep: run.T, context: true },
+          ...(actualKnown
+            ? [{ name: 'actual' as const, value: (s: MonitoredStep) => s.remaining_true_mtok ?? 0, lastStep: run.T, context: true }]
+            : []),
         ]}
         marker={null}
       />
@@ -198,10 +208,10 @@ export function ReplayCharts({ data, k, onSeek }: ReplayChartsProps) {
       />
       <div className="step-chart-x" aria-hidden="true">
         <span>step {FIRST_STEP}</span>
-        <span>step {run.T}</span>
+        <span>step {lastStep}</span>
       </div>
       <p className="replay-charts-note">
-        Pale line = the rest of the recorded run. Vertical marks: blue = (b) stops, orange = (d) stops. Click a chart to
+        {live ? '' : 'Pale line = the rest of the recorded run. '}Vertical marks: blue = (b) stops, orange = (d) stops. Click a chart to
         jump to a step.
       </p>
     </div>

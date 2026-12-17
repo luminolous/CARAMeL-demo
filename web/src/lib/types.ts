@@ -125,4 +125,19 @@ export type RunStep = {
   obs: string
 }
 
+/** The part of a run that the charts, the inspector and the log need. Recorded and live runs both have it. */
+export type MonitoredRun = {
+  run: Pick<
+    RunInfo,
+    'T' | 'k_min' | 'tau_d_per_mtok' | 'tau_b' | 'stop_step_d' | 'stop_step_b' | 'budget_token_mtok'
+  >
+  feature_labels: Record<string, string>
+  steps: MonitoredStep[]
+}
+
+export type MonitoredStep = Omit<RunStep, 'p' | 'flags' | 'decision_d' | 'decision_b' | 'remaining_true_mtok'> & {
+  /** Null while nobody knows how long the run will be. */
+  remaining_true_mtok: number | null
+}
+
 export type RunData = { meta: Meta; run: RunInfo; feature_labels: Record<string, string>; steps: RunStep[] }

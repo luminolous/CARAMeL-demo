@@ -23,3 +23,7 @@
   background: var(--ink);
   color: #ffffff;
 }
+
+.segmented button:disabled {
+  cursor: not-allowed;
+}

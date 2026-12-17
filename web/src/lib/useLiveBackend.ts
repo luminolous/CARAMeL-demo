@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { BACKEND_URL } from './live.ts'
 
-const HEALTH_URL = 'http://localhost:8000/api/health'
+const HEALTH_URL = `${BACKEND_URL}/api/health`
 const TIMEOUT_MS = 1500
 
 export type LiveBackend = { available: boolean; checking: boolean }

@@ -1,5 +1,5 @@
 import { FIRST_STEP } from './useReplayPlayer.ts'
-import type { RunData } from './types.ts'
+import type { MonitoredRun } from './types.ts'
 
 /** Positions are percentages of the plot area, with y = 0 at the top. */
 export type Scale = { toY: (value: number) => number; ticks: { value: number; label: string }[] }
@@ -40,9 +40,9 @@ export const RATIO_SCALE = makeScale(
 )
 
 /** Predicted and actual remaining tokens share one axis from 0. */
-export function costScale({ steps }: RunData): Scale {
+export function costScale({ steps }: MonitoredRun): Scale {
   const shown = steps.filter((s) => s.k >= FIRST_STEP)
-  const max = Math.max(...shown.flatMap((s) => [s.c_hat_mtok, s.remaining_true_mtok]))
+  const max = Math.max(...shown.flatMap((s) => [s.c_hat_mtok, s.remaining_true_mtok ?? 0]))
   const top = Math.ceil(max)
   return linear(0, top, top <= 3 ? Array.from({ length: top + 1 }, (_, i) => i) : [0, top / 2, top], top % 2 && top > 3 ? 1 : 0)
 }

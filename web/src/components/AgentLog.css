@@ -4,6 +4,7 @@
   border-radius: var(--radius-card);
   background: var(--ink);
   color: var(--line);
+  color-scheme: dark;
 }
 
 .agent-log-head {
@@ -107,6 +108,32 @@
   color: #94a3b8;
   font-size: 12.5px;
   white-space: pre-wrap;
+}
+
+.agent-log ol.agent-log-scroll {
+  max-height: 900px;
+  margin-right: -10px;
+  padding-right: 10px;
+  overflow-y: auto;
+}
+
+.agent-log-command {
+  white-space: pre-wrap;
+}
+
+.agent-log-details summary {
+  min-height: 32px;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.agent-log-details pre {
+  max-height: 320px;
+  margin: 0;
+  overflow-y: auto;
 }
 
 .agent-log-event {
